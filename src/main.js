@@ -1,4 +1,5 @@
 import { fillPercent, layoutDescription, loadGallery, selectedLayout } from './gallery.js';
+import { signedArea2 } from './geometry.js';
 
 const byId = (id) => document.getElementById(id);
 // The fragment selects a sheet. Keyboard navigation should preserve that route.
@@ -17,14 +18,24 @@ const svgTag = (tag) => document.createElementNS('http://www.w3.org/2000/svg', t
 const sheet = byId('cut-sheet');
 const zoom = byId('zoom');
 const heading = byId('layout-title');
-const palette = ['#a896ef', '#f3bc80', '#91cabb', '#e7d295', '#dcaac4', '#8db4e0', '#cebcae'];
-const miniatureScale = { bench: 26, joinery: 78, mill: 192 };
+const palette = ['#a3b090', '#839397', '#c9c6a3', '#c59e72', '#acb5aa', '#7f8c73', '#c2ab95'];
+const picker = byId('cut-picker');
+let activeEntry;
+
+function inspectCut(id) {
+  const cut = activeEntry.polygons.find(polygon => polygon.id === id);
+  if (!cut) return;
+  picker.value = id;
+  byId('cut-info').textContent = `${cut.vertices.length} vertices · ${Math.abs(signedArea2(cut.vertices)) / 2} square units`;
+  for (const polygon of byId('strip-art').querySelectorAll('polygon')) {
+    polygon.classList.toggle('selected', polygon.dataset.cut === id);
+  }
+}
 
 function drawing(entry, detail) {
   const svg = svgTag('svg');
-  const distance = detail ? entry.length : Math.max(entry.length, miniatureScale[entry.set] ?? entry.length);
-  svg.setAttribute('viewBox', `0 0 ${distance} ${entry.width}`);
-  svg.setAttribute('preserveAspectRatio', 'xMinYMid meet');
+  svg.setAttribute('viewBox', `0 0 ${entry.length} ${entry.width}`);
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
   svg.setAttribute('focusable', 'false');
   if (detail) {
     svg.setAttribute('role', 'img');
@@ -41,10 +52,17 @@ function drawing(entry, detail) {
   outline.setAttribute('height', entry.width);
   outline.classList.add('strip');
   svg.append(outline);
-  entry.polygons.forEach(({ vertices }, i) => {
+  entry.polygons.forEach(({ id, vertices }, index) => {
     const polygon = svgTag('polygon');
     polygon.setAttribute('points', vertices.map((point) => point.join(',')).join(' '));
-    polygon.setAttribute('fill', palette[i % palette.length]);
+    polygon.setAttribute('fill', palette[index % palette.length]);
+    if (detail) {
+      polygon.dataset.cut = id;
+      const label = svgTag('title');
+      label.textContent = `Inspect ${id}`;
+      polygon.append(label);
+      polygon.addEventListener('click', () => inspectCut(id));
+    }
     svg.append(polygon);
   });
   return svg;
@@ -57,11 +75,19 @@ function setMagnified(magnified) {
 }
 
 function renderDetail(entry) {
+  activeEntry = entry;
   byId('layout-source').textContent = `${entry.setTitle} / ${entry.id.toUpperCase()}`;
+  byId('sheet-number').textContent = `Sheet ${entry.id.slice(1)}`;
   heading.textContent = entry.title;
+  document.title = `${entry.title} · Tight Fit`;
   byId('layout-author').textContent = `By ${entry.author}`;
-  byId('strip-content').style.setProperty('--fit-width', `${entry.length * 232 / entry.width}px`);
+  byId('strip-content').style.setProperty('--fit-width', `${entry.length * 194 / entry.width}px`);
   byId('strip-art').replaceChildren(drawing(entry, true));
+  picker.replaceChildren(...entry.polygons.map(cut => new Option(cut.id, cut.id)));
+  inspectCut(entry.polygons[0].id);
+  byId('data-link').href = `./layouts/${entry.id}.json`;
+  byId('copy-status').textContent = '';
+  byId('manual-link').hidden = true;
   setMagnified(false);
   byId('ruler-end').textContent = `${entry.length} units`;
   byId('metrics').replaceChildren(...[
@@ -89,9 +115,9 @@ function card(entry, viewLayout) {
   const text = html('div');
   text.append(html('h3', null, entry.title), html('p', null, `By ${entry.author}`));
   const meta = html('div', 'card-metrics');
-  meta.append(html('strong', null, `${entry.length} units`), html('span', null, `${entry.pieces} pieces · ${fillPercent(entry)}`));
-  footer.append(text, meta);
-  link.append(info, thumbnail, footer);
+  meta.append(html('span', null, `${entry.length} × ${entry.width} units`), html('span', null, `${entry.pieces} cuts · ${fillPercent(entry)} fill`));
+  footer.append(text);
+  link.append(info, thumbnail, footer, meta);
   link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
@@ -104,30 +130,49 @@ function card(entry, viewLayout) {
 }
 
 const { entries, preview } = await loadGallery();
+byId('status').className = 'status';
 if (entries.length === 0) {
-  byId('status').textContent = 'The workshop could not load. Reload the page to try again.';
+  byId('status').textContent = preview ? 'The layout drawer could not be opened. Reload the page to try again.' : 'The drawer is empty. The first checked layout will appear here.';
 } else {
   if (preview) {
     byId('status').textContent = 'Showing the workshop seeds. The full index is unavailable.';
   } else {
     byId('status').hidden = true;
   }
-  byId('layout-count').textContent = String(entries.length).padStart(2, '0');
-  byId('layout-count-label').textContent = entries.length === 1 ? 'verified layout' : 'verified layouts';
+  byId('workshop-count').textContent = `${String(entries.length).padStart(2, '0')} checked ${entries.length === 1 ? 'layout' : 'layouts'}`;
+  const newestFirst = [...entries].reverse();
   const gallery = byId('gallery');
   const update = () => {
-    const active = selectedLayout(entries, location.hash);
+    const active = selectedLayout(newestFirst, location.hash);
     renderDetail(active);
     for (const link of gallery.querySelectorAll('a')) {
       if (link.dataset.layoutId === active.id) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
   };
-  gallery.replaceChildren(...entries.map((entry) => card(entry, update)));
+  gallery.replaceChildren(...newestFirst.map((entry) => card(entry, update)));
   byId('workshop-count').hidden = false;
   byId('viewer').hidden = false;
   byId('collection').hidden = false;
   zoom.addEventListener('click', () => setMagnified(zoom.getAttribute('aria-pressed') !== 'true'));
+  picker.addEventListener('change', () => inspectCut(picker.value));
+  byId('copy').addEventListener('click', async () => {
+    const url = new URL(location.href);
+    url.hash = activeEntry.id;
+    const copiedId = activeEntry.id;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      if (copiedId === activeEntry.id) byId('copy-status').textContent = 'Link copied.';
+    } catch {
+      if (copiedId !== activeEntry.id) return;
+      const field = byId('manual-link');
+      field.value = url.href;
+      field.hidden = false;
+      field.focus();
+      field.select();
+      byId('copy-status').textContent = 'Copy the selected address.';
+    }
+  });
   window.addEventListener('hashchange', update);
   update();
 }

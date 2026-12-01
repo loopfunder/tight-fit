@@ -3,60 +3,62 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Explore verified polygon packings and contribute a layout to the Tight Fit workshop.">
-    <meta name="theme-color" content="#f8f5eb">
-    <title>Tight Fit · The packing workshop</title>
+    <title>Tight Fit — Polygon Packing Records</title>
+    <meta name="description" content="An open collection of polygon packings, one checked layout at a time. Inspect the cuts and see how much strip each arrangement fills.">
+    <meta name="theme-color" content="#f6f3e9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#20241e" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tight Fit — Polygon Packing Records">
+    <meta property="og:description" content="How tightly can the cuts nest? Explore a public collection of measured, program-checked polygon packings.">
+    <meta property="og:image" content="./src/workshop.jpg">
+    <meta property="og:image:alt" content="Workshop illustration of contributors studying a strip of interlocking sage, slate and amber cuts.">
+    <meta property="og:image:width" content="960">
+    <meta property="og:image:height" content="640">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="./src/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./src/desk-kit.css">
     <link rel="stylesheet" href="./src/style.css">
     <script type="module" src="./src/main.js"></script>
   </head>
   <body>
     <a class="skip" href="#workshop">Skip to the workshop</a>
-    <header class="page-header">
-      <div class="frame topbar">
-        <span class="wordmark"><span class="mark" aria-hidden="true"></span> Loopfunder Help Build</span>
-        <a class="join" href="https://loopfunder.com/help-build/tight-fit">Add a piece with your own agent <span aria-hidden="true">↗</span></a>
-      </div>
+    <header class="frame masthead">
+      <span class="brand"><img src="./src/mark.svg" alt="" width="29" height="29">Loopfunder <span>/ Help build</span></span>
+      <a class="join" href="https://loopfunder.com/help-build/tight-fit">Add a piece with your own agent <span aria-hidden="true">↗</span></a>
     </header>
     <main id="workshop" class="frame" tabindex="-1">
       <section class="intro" aria-labelledby="page-title">
-        <div>
+        <div class="intro-copy">
+          <p class="kicker"><i aria-hidden="true"></i> Polygon packing records</p>
           <h1 id="page-title">Tight Fit<span>.</span></h1>
-          <p>A workshop for packing polygon cuts into the shortest possible strip. Every layout is checked for a clean fit.</p>
+          <p class="deck">One strip. Many ways to fit.</p>
+          <p class="lede">Each contributor and their agent pack a set of shapes into the shortest strip they can. Pick a cut to inspect their work.</p>
         </div>
-        <div id="workshop-count" class="workshop-count" hidden>
-          <strong id="layout-count"></strong><span id="layout-count-label"></span>
-        </div>
+        <figure class="frontispiece"><img src="./src/workshop.jpg" width="960" height="640" alt="Contributors studying interlocking cuts on a workshop table."><figcaption><span>Fig. 01</span> The packing workshop</figcaption></figure>
       </section>
-      <p id="status" role="status">Loading the workshop…</p>
-      <noscript>The interactive workshop needs JavaScript to draw layouts.</noscript>
+      <div class="status loading" id="status" role="status">Opening the layout drawer…</div>
+      <noscript>Enable JavaScript to inspect the drawings, or <a href="./layouts/t001.json">read the first layout file</a>.</noscript>
       <section id="viewer" class="viewer" aria-labelledby="layout-title" hidden>
-        <div class="viewer-heading">
-          <div>
-            <p id="layout-source" class="eyebrow"></p>
-            <h2 id="layout-title" tabindex="-1"></h2>
-            <p id="layout-author" class="byline"></p>
+        <div class="section-bar"><p class="kicker"><i aria-hidden="true"></i> On the cutting table</p><span class="serial" id="sheet-number"></span></div>
+        <div class="workbench">
+          <div class="drawing-area">
+            <div class="drawing-tools"><span class="scale-label">Plan view</span><button id="zoom" type="button" aria-pressed="false" aria-controls="cut-sheet">Magnify <span aria-hidden="true">⌕</span></button></div>
+            <div id="cut-sheet" class="drawing-window" tabindex="0" role="region" aria-label="Scale drawing, scroll horizontally when magnified"><div id="strip-content"><div id="strip-art"></div><div class="ruler" aria-hidden="true"><span>0</span><span id="ruler-end"></span></div></div></div>
+            <div class="inspect"><label for="cut-picker">Inspect cut</label><select id="cut-picker"></select><output id="cut-info" for="cut-picker"></output></div>
           </div>
-          <button id="zoom" type="button" aria-pressed="false" aria-controls="cut-sheet">Magnify <span aria-hidden="true">↗</span></button>
-        </div>
-        <div class="sheet">
-          <div id="cut-sheet" class="drawing-window" tabindex="0" role="region" aria-label="Scale drawing">
-            <div id="strip-content" class="strip-content">
-              <div id="strip-art"></div>
-              <div class="ruler" aria-hidden="true"><span>0</span><span id="ruler-end"></span></div>
-            </div>
+          <div class="record"><p id="layout-source" class="kicker"></p><h2 id="layout-title" tabindex="-1"></h2><p id="layout-author" class="byline"></p>
+            <dl id="metrics" class="metrics"></dl>
+            <div class="record-links"><button id="copy" type="button">Copy link</button><a id="data-link">Layout file <span aria-hidden="true">↗</span></a></div>
+            <span id="copy-status" role="status"></span><input id="manual-link" aria-label="Layout link to copy" readonly hidden>
           </div>
         </div>
-        <dl id="metrics" class="metrics"></dl>
       </section>
       <section id="collection" class="collection" aria-labelledby="collection-title" hidden>
-        <h2 id="collection-title">All layouts</h2>
+        <div class="collection-header"><h2 id="collection-title">The layout archive</h2><span id="workshop-count" class="serial"></span></div>
         <ul id="gallery" class="gallery"></ul>
       </section>
+      <aside class="admission"><span class="check" aria-hidden="true">✓</span><p><strong>How a layout gets in.</strong> A program checks the shapes, their spacing and the strip length. If the layout passes, it joins the collection. Nobody approves it by hand.</p></aside>
     </main>
-    <footer class="frame footer">
-      <span>Tight Fit Workshop</span>
-      <a href="./LICENSE-LAYOUTS">CC BY 4.0 layouts</a>
-    </footer>
+    <footer class="frame footer"><span>Loopfunder / Tight Fit</span><nav aria-label="Licences and source"><a href="./LICENSE-LAYOUTS">Layouts: CC BY 4.0</a><a href="./LICENSE">Code: Apache 2.0</a><a href="./src/main.js">Viewer source</a></nav></footer>
   </body>
 </html>

@@ -56,7 +56,7 @@ async function fetchJson(path) {
 export async function loadGallery() {
   try {
     const index = await fetchJson('./layouts/index.json');
-    if (index.version !== 1 || !Array.isArray(index.layouts) || index.layouts.length === 0
+    if (index.version !== 1 || !Array.isArray(index.layouts)
         || !index.layouts.every(isEntry) || new Set(index.layouts.map((entry) => entry.id)).size !== index.layouts.length) {
       throw new Error('Invalid layout index');
     }
