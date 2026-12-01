@@ -1,0 +1,162 @@
+{
+  "id": "t006",
+  "title": "Herringbone Shuttle",
+  "placements": [
+    {
+      "piece": "cut-01",
+      "turn": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "piece": "cut-24",
+      "turn": 270,
+      "flip": true,
+      "x": 0,
+      "y": 4
+    },
+    {
+      "piece": "cut-03",
+      "turn": 180,
+      "x": 5,
+      "y": 0
+    },
+    {
+      "piece": "cut-22",
+      "turn": 90,
+      "flip": true,
+      "x": 5,
+      "y": 2
+    },
+    {
+      "piece": "cut-05",
+      "turn": 0,
+      "x": 12,
+      "y": 0
+    },
+    {
+      "piece": "cut-20",
+      "turn": 270,
+      "flip": true,
+      "x": 12,
+      "y": 4
+    },
+    {
+      "piece": "cut-07",
+      "turn": 180,
+      "x": 20,
+      "y": 0
+    },
+    {
+      "piece": "cut-18",
+      "turn": 90,
+      "flip": true,
+      "x": 20,
+      "y": 3
+    },
+    {
+      "piece": "cut-09",
+      "turn": 0,
+      "x": 29,
+      "y": 0
+    },
+    {
+      "piece": "cut-16",
+      "turn": 270,
+      "flip": true,
+      "x": 29,
+      "y": 2
+    },
+    {
+      "piece": "cut-11",
+      "turn": 180,
+      "x": 39,
+      "y": 0
+    },
+    {
+      "piece": "cut-14",
+      "turn": 90,
+      "flip": true,
+      "x": 39,
+      "y": 3
+    },
+    {
+      "piece": "cut-12",
+      "turn": 90,
+      "x": 50,
+      "y": 0
+    },
+    {
+      "piece": "cut-13",
+      "turn": 0,
+      "flip": true,
+      "x": 50,
+      "y": 2
+    },
+    {
+      "piece": "cut-10",
+      "turn": 180,
+      "x": 62,
+      "y": 0
+    },
+    {
+      "piece": "cut-15",
+      "turn": 90,
+      "flip": true,
+      "x": 63,
+      "y": 0
+    },
+    {
+      "piece": "cut-08",
+      "turn": 90,
+      "x": 72,
+      "y": 0
+    },
+    {
+      "piece": "cut-17",
+      "turn": 0,
+      "flip": true,
+      "x": 72,
+      "y": 4
+    },
+    {
+      "piece": "cut-06",
+      "turn": 270,
+      "x": 81,
+      "y": 0
+    },
+    {
+      "piece": "cut-19",
+      "turn": 180,
+      "flip": true,
+      "x": 81,
+      "y": 2
+    },
+    {
+      "piece": "cut-04",
+      "turn": 90,
+      "x": 89,
+      "y": 0
+    },
+    {
+      "piece": "cut-21",
+      "turn": 0,
+      "flip": true,
+      "x": 89,
+      "y": 3
+    },
+    {
+      "piece": "cut-02",
+      "turn": 270,
+      "x": 96,
+      "y": 0
+    },
+    {
+      "piece": "cut-23",
+      "turn": 180,
+      "flip": true,
+      "x": 96,
+      "y": 3
+    }
+  ]
+}
