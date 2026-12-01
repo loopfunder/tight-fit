@@ -1,0 +1,162 @@
+{
+  "id": "t015",
+  "title": "Sawmill Syncopation",
+  "placements": [
+    {
+      "piece": "cut-01",
+      "turn": 0,
+      "flip": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "piece": "cut-24",
+      "turn": 90,
+      "x": 0,
+      "y": 4
+    },
+    {
+      "piece": "cut-12",
+      "turn": 270,
+      "x": 5,
+      "y": 3
+    },
+    {
+      "piece": "cut-13",
+      "turn": 180,
+      "flip": true,
+      "x": 5,
+      "y": 0
+    },
+    {
+      "piece": "cut-02",
+      "turn": 270,
+      "flip": true,
+      "x": 17,
+      "y": 3
+    },
+    {
+      "piece": "cut-23",
+      "turn": 0,
+      "x": 17,
+      "y": 0
+    },
+    {
+      "piece": "cut-11",
+      "turn": 0,
+      "flip": true,
+      "x": 23,
+      "y": 2
+    },
+    {
+      "piece": "cut-14",
+      "turn": 90,
+      "x": 23,
+      "y": 0
+    },
+    {
+      "piece": "cut-03",
+      "turn": 180,
+      "x": 34,
+      "y": 0
+    },
+    {
+      "piece": "cut-22",
+      "turn": 90,
+      "flip": true,
+      "x": 34,
+      "y": 2
+    },
+    {
+      "piece": "cut-10",
+      "turn": 90,
+      "flip": true,
+      "x": 41,
+      "y": 0
+    },
+    {
+      "piece": "cut-15",
+      "turn": 180,
+      "x": 41,
+      "y": 1
+    },
+    {
+      "piece": "cut-04",
+      "turn": 90,
+      "flip": true,
+      "x": 51,
+      "y": 4
+    },
+    {
+      "piece": "cut-21",
+      "turn": 180,
+      "x": 51,
+      "y": 0
+    },
+    {
+      "piece": "cut-09",
+      "turn": 270,
+      "x": 58,
+      "y": 0
+    },
+    {
+      "piece": "cut-16",
+      "turn": 180,
+      "flip": true,
+      "x": 60,
+      "y": 0
+    },
+    {
+      "piece": "cut-05",
+      "turn": 180,
+      "flip": true,
+      "x": 68,
+      "y": 4
+    },
+    {
+      "piece": "cut-20",
+      "turn": 270,
+      "x": 68,
+      "y": 0
+    },
+    {
+      "piece": "cut-08",
+      "turn": 90,
+      "flip": true,
+      "x": 76,
+      "y": 3
+    },
+    {
+      "piece": "cut-17",
+      "turn": 180,
+      "x": 76,
+      "y": 0
+    },
+    {
+      "piece": "cut-06",
+      "turn": 270,
+      "x": 85,
+      "y": 0
+    },
+    {
+      "piece": "cut-19",
+      "turn": 180,
+      "flip": true,
+      "x": 85,
+      "y": 2
+    },
+    {
+      "piece": "cut-07",
+      "turn": 180,
+      "flip": true,
+      "x": 93,
+      "y": 0
+    },
+    {
+      "piece": "cut-18",
+      "turn": 270,
+      "x": 93,
+      "y": 3
+    }
+  ]
+}
