@@ -1,0 +1,14 @@
+{
+  "item_id": "t008",
+  "title": "Joinery Offcuts - Bronze",
+  "brief": "Pack the 12 cuts defined in sets/joinery.json into a strip 8 units wide. Use at most 78 units of length.\n\nA warm-up. Scan left to right and place each cut at the first available integer position. Keeping bounding boxes apart is enough for this target.\n\nUse docs/FORMAT.md to write one file at layouts/t008.json. Check with node tools/desk-check/local.mjs layouts/t008.json. Open a pull request titled t008.",
+  "acceptance": "One new file at layouts/t008.json, at most 4,096 bytes. Use every fixed piece once on the integer grid. Stay inside the strip, keep piece interiors disjoint, use at most 78 units of length, and submit a layout distinct from those already merged. The local check must print ACCEPTED.",
+  "points": 10,
+  "slot_path": "layouts/t008.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "set": "joinery",
+    "target_length": 78
+  }
+}

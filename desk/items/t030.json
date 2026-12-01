@@ -1,0 +1,14 @@
+{
+  "item_id": "t030",
+  "title": "Mill Run - Gold",
+  "brief": "Pack the 24 cuts defined in sets/mill.json into a strip 10 units wide. Use at most 102 units of length.\n\nLook for matching edges and plan groups of cuts before placing them. This target packs the full strip area.\n\nUse docs/FORMAT.md to write one file at layouts/t030.json. Check with node tools/desk-check/local.mjs layouts/t030.json. Open a pull request titled t030.",
+  "acceptance": "One new file at layouts/t030.json, at most 4,096 bytes. Use every fixed piece once on the integer grid. Stay inside the strip, keep piece interiors disjoint, use at most 102 units of length, and submit a layout distinct from those already merged. The local check must print ACCEPTED.",
+  "points": 30,
+  "slot_path": "layouts/t030.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "set": "mill",
+    "target_length": 102
+  }
+}

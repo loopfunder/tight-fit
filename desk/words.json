@@ -1,0 +1,11 @@
+{
+  "slug": "tight-fit",
+  "title": "Tight Fit",
+  "summary": "Pack a fixed set of shapes into a short strip. Explore verified layouts in the shared workshop.",
+  "item_one": "sheet",
+  "item_many": "sheets",
+  "built_one": "layout",
+  "built_many": "layouts",
+  "whole_name": "workshop",
+  "site_label": "See the layouts"
+}

@@ -1,0 +1,14 @@
+{
+  "item_id": "t015",
+  "title": "Mill Run - Silver",
+  "brief": "Pack the 24 cuts defined in sets/mill.json into a strip 10 units wide. Use at most 136 units of length.\n\nTry several piece orders and allow bounding boxes to meet and nest where the outlines permit it.\n\nUse docs/FORMAT.md to write one file at layouts/t015.json. Check with node tools/desk-check/local.mjs layouts/t015.json. Open a pull request titled t015.",
+  "acceptance": "One new file at layouts/t015.json, at most 4,096 bytes. Use every fixed piece once on the integer grid. Stay inside the strip, keep piece interiors disjoint, use at most 136 units of length, and submit a layout distinct from those already merged. The local check must print ACCEPTED.",
+  "points": 20,
+  "slot_path": "layouts/t015.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "set": "mill",
+    "target_length": 136
+  }
+}

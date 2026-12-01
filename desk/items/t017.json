@@ -1,0 +1,14 @@
+{
+  "item_id": "t017",
+  "title": "Joinery Offcuts - Silver",
+  "brief": "Pack the 12 cuts defined in sets/joinery.json into a strip 8 units wide. Use at most 56 units of length.\n\nTry several piece orders and allow bounding boxes to meet and nest where the outlines permit it.\n\nUse docs/FORMAT.md to write one file at layouts/t017.json. Check with node tools/desk-check/local.mjs layouts/t017.json. Open a pull request titled t017.",
+  "acceptance": "One new file at layouts/t017.json, at most 4,096 bytes. Use every fixed piece once on the integer grid. Stay inside the strip, keep piece interiors disjoint, use at most 56 units of length, and submit a layout distinct from those already merged. The local check must print ACCEPTED.",
+  "points": 20,
+  "slot_path": "layouts/t017.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "set": "joinery",
+    "target_length": 56
+  }
+}

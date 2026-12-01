@@ -1,0 +1,21 @@
+node_modules/
+.DS_Store
+*.log
+# CI scratch space; never committed
+scratch/
+base/
+pr.git/
+_site/
+# The layout index is built when the site is deployed (or for local preview).
+layouts/index.json
+witnesses/
+.npm-cache/
+.env
+.env.*
+
+# Local brief and research inputs.
+/SPEC.md
+/IDEA.json
+# Local tooling directories.
+/.*/
+!/.github/

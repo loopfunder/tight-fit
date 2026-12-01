@@ -1,0 +1,83 @@
+{
+  "id": "t002",
+  "title": "Stair Step",
+  "placements": [
+    {
+      "piece": "cut-01",
+      "turn": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "piece": "cut-12",
+      "turn": 180,
+      "x": 0,
+      "y": 3
+    },
+    {
+      "piece": "cut-02",
+      "turn": 90,
+      "x": 5,
+      "y": 2
+    },
+    {
+      "piece": "cut-11",
+      "turn": 0,
+      "flip": true,
+      "x": 5,
+      "y": 0
+    },
+    {
+      "piece": "cut-03",
+      "turn": 0,
+      "x": 11,
+      "y": 4
+    },
+    {
+      "piece": "cut-10",
+      "turn": 270,
+      "flip": true,
+      "x": 11,
+      "y": 0
+    },
+    {
+      "piece": "cut-04",
+      "turn": 90,
+      "x": 18,
+      "y": 0
+    },
+    {
+      "piece": "cut-09",
+      "turn": 0,
+      "flip": true,
+      "x": 18,
+      "y": 2
+    },
+    {
+      "piece": "cut-05",
+      "turn": 0,
+      "x": 24,
+      "y": 0
+    },
+    {
+      "piece": "cut-08",
+      "turn": 270,
+      "flip": true,
+      "x": 24,
+      "y": 3
+    },
+    {
+      "piece": "cut-06",
+      "turn": 90,
+      "x": 32,
+      "y": 2
+    },
+    {
+      "piece": "cut-07",
+      "turn": 0,
+      "flip": true,
+      "x": 32,
+      "y": 0
+    }
+  ]
+}

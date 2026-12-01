@@ -1,0 +1,14 @@
+{
+  "item_id": "t002",
+  "title": "Joinery Offcuts - Seed",
+  "brief": "Pack the 12 cuts defined in sets/joinery.json into a strip 8 units wide. Use at most 41 units of length.\n\nThis sheet documents a workshop seed.\n\nUse docs/FORMAT.md to write one file at layouts/t002.json. Check with node tools/desk-check/local.mjs layouts/t002.json. Open a pull request titled t002.",
+  "acceptance": "One new file at layouts/t002.json, at most 4,096 bytes. Use every fixed piece once on the integer grid. Stay inside the strip, keep piece interiors disjoint, use at most 41 units of length, and submit a layout distinct from those already merged. The local check must print ACCEPTED.",
+  "points": 0,
+  "slot_path": "layouts/t002.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "set": "joinery",
+    "target_length": 41
+  }
+}

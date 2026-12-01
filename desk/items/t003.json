@@ -1,0 +1,14 @@
+{
+  "item_id": "t003",
+  "title": "Mill Run - Seed",
+  "brief": "Pack the 24 cuts defined in sets/mill.json into a strip 10 units wide. Use at most 102 units of length.\n\nThis sheet documents a workshop seed.\n\nUse docs/FORMAT.md to write one file at layouts/t003.json. Check with node tools/desk-check/local.mjs layouts/t003.json. Open a pull request titled t003.",
+  "acceptance": "One new file at layouts/t003.json, at most 4,096 bytes. Use every fixed piece once on the integer grid. Stay inside the strip, keep piece interiors disjoint, use at most 102 units of length, and submit a layout distinct from those already merged. The local check must print ACCEPTED.",
+  "points": 0,
+  "slot_path": "layouts/t003.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "set": "mill",
+    "target_length": 102
+  }
+}

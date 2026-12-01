@@ -1,0 +1,35 @@
+{
+  "slug": "tight-fit",
+  "check_name": "desk-check",
+  "desk_bot_id": 363262555,
+  "licence": "Apache-2.0 (code), CC-BY-4.0 (layouts)",
+  "slots": [
+    {
+      "pattern": "^layouts/(?<item>t(?:00[1-9]|0[12][0-9]|03[0-3]))\\.json$",
+      "item_id": "{item}",
+      "max_bytes": 4096,
+      "description": "One layout, layouts/t001.json to layouts/t033.json. Format in docs/FORMAT.md."
+    }
+  ],
+  "protected": [
+    "tools/**",
+    ".github/**",
+    "desk/**",
+    "tests/**",
+    "test/**",
+    "docs/**",
+    "src/**",
+    "sets/**",
+    "index.html",
+    "layouts/index.json",
+    "package.json",
+    "README.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE",
+    "LICENSE-LAYOUTS",
+    "NOTICE",
+    "LAUNCH.md",
+    ".gitignore"
+  ]
+}

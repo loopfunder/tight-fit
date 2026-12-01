@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Phone-width workshop regression</title>
+<p id="result" role="status">Running…</p>
+<iframe title="Workshop at phone width" width="320" height="650"></iframe>
+<script type="module">
+  // Serve the project and open test/phone.html. The relative URL also exercises
+  // a deployment prefix and works with either the index or the seed fallback.
+  const frame = document.querySelector('iframe');
+  const result = document.querySelector('#result');
+  function assert(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+  try {
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error('Workshop did not finish loading')), 10000);
+      frame.addEventListener('load', () => {
+        clearTimeout(timeout);
+        resolve();
+      }, { once: true });
+      frame.src = '../index.html#t002';
+    });
+    const doc = frame.contentDocument;
+    const viewer = doc.querySelector('#viewer');
+    if (viewer.hidden) await new Promise((resolve, reject) => {
+      const observer = new MutationObserver(() => {
+        if (!viewer.hidden) {
+          observer.disconnect();
+          clearTimeout(timeout);
+          resolve();
+        }
+      });
+      const timeout = setTimeout(() => {
+        observer.disconnect();
+        reject(new Error('Workshop did not render a layout'));
+      }, 10000);
+      observer.observe(viewer, { attributes: true });
+    });
+    assert(doc.querySelector('[aria-current="true"]')?.dataset.layoutId === 't002', 'Sheet t002 must be selected');
+    for (const width of [320, 375]) {
+      frame.width = String(width);
+      for (const size of ['100%', '200%']) {
+        doc.documentElement.style.fontSize = size;
+        assert(doc.documentElement.scrollWidth === doc.documentElement.clientWidth, 'Page overflow at ' + width + '/' + size);
+        for (const metric of doc.querySelectorAll('.metric')) {
+          assert(metric.scrollWidth <= metric.clientWidth, 'Metric overflow at ' + width + '/' + size);
+        }
+      }
+    }
+    doc.querySelector('.skip').click();
+    assert(doc.activeElement.id === 'workshop', 'Skip link must focus main');
+    assert(frame.contentWindow.location.hash === '#t002', 'Skip link must preserve the sheet');
+    result.textContent = 'PASS';
+  } catch (error) {
+    result.textContent = 'FAIL — ' + error.message;
+    throw error;
+  }
+</script>
