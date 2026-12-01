@@ -106,3 +106,19 @@ polygon, .strip { stroke: #292d27; stroke-width: 1.5px; vector-effect: non-scali
 }
 @media (max-width: 24em) { .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (prefers-reduced-motion: reduce) { .status.loading::before { animation: none; } }
+
+.thumbnail { padding: 0; }
+.thumbnail img, .slot-study { display: block; width: 100%; aspect-ratio: 320 / 148; height: auto; }
+.packing-note { margin-top: .8rem; font-size: .92rem; line-height: 1.5; }
+.tier-select { display: flex; align-items: center; gap: .6rem; font-size: .85rem; }
+.tier-select select { border: 1px solid var(--line); background: var(--panel); padding: .35rem; border-radius: 3px; }
+#slot-count { margin-top: .8rem; }
+.slot-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); background: var(--panel); }
+.slot-study { border-block: 1px solid var(--line); }
+.brief-body { padding: 14px; flex: 1; }
+.brief-body h3 { font-size: 1.35rem; margin-bottom: .5rem; }
+.brief-body p, .brief-body li { font-size: .87rem; line-height: 1.5; }
+.brief-body details { margin-top: .8rem; color: var(--muted); }
+.brief-body summary { cursor: pointer; font-size: .85rem; font-weight: 600; }
+.brief-body ul { padding-left: 1.25rem; }
+.slot-action a { display: block; padding: 4px 12px 12px; font-size: .85rem; font-weight: 600; }

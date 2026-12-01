@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 import { credit, addedCredit } from './history.mjs';
-import { loadProject } from '../desk-check/lib/common.mjs';
+import { loadProject, readBaseJson } from '../desk-check/lib/common.mjs';
 // Build the public index with verified geometry and authorship from the adding commit.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkLayout, layoutText, loadSpec, ID_RE } from '../desk-check/layout.mjs';
 
@@ -26,12 +26,13 @@ export function buildLayoutsIndex(entries, specsDir = SPEC_DIR) {
     try {
       const spec = loadSpec(specsDir, id, cache);
       const text = entry.bytes ? layoutText(entry.bytes) : entry.text;
-      const result = checkLayout(text, { expectedId: id, ...spec, existing });
+      const result = checkLayout(text, { expectedId: id, target: spec.target, preparedSet: spec.preparedSet, existing });
       if (!result.ok) throw new Error(result.errors[0]);
       existing.push({ name: entry.file, key: result.key });
       layouts.push({
         id,
         title: result.title,
+        tier: readBaseJson(join(specsDir, entry.file)).detail.tier,
         author: authorFrom(entry) ?? (isSeed(id) ? 'Loopfunder' : 'unknown'),
         set: spec.setName,
         setTitle: spec.preparedSet.title,
@@ -42,14 +43,27 @@ export function buildLayoutsIndex(entries, specsDir = SPEC_DIR) {
       skipped.push({ file: entry.file, reason: error.message });
     }
   }
-  return { index: { version: 1, generated_by: 'tools/registry/build-layouts-index.mjs', layouts }, skipped };
+  const occupied = new Set(layouts.map(row => row.id));
+  const openSlots = [];
+  for (const name of readdirSync(specsDir).sort()) {
+    const id = name.replace(/\.json$/, '');
+    if (!ID_RE.test(id) || occupied.has(id) || isSeed(id)) continue;
+    const item = readBaseJson(join(specsDir, name));
+    const spec = loadSpec(specsDir, id, cache);
+    openSlots.push({ id, title: item.title, set: spec.setName, setTitle: spec.preparedSet.title,
+      target: spec.target,
+      fitLength: Math.min(spec.target, Math.floor(50 * spec.preparedSet.area2 / (spec.preparedSet.width * spec.quality.fill))),
+      width: spec.preparedSet.width, detail: item.detail });
+  }
+  return { index: { openSlots, version: 1, generated_by: 'tools/registry/build-layouts-index.mjs', layouts }, skipped };
 }
 
 export function addedBy(file, cwd = ROOT) {
   return addedCredit("layouts/" + file, cwd);
 }
 
-export function main() {
+export async function main() {
+  const { writeThumbnails } = await import('../make-thumbs.mjs');
   const dir = join(ROOT, 'layouts');
   const files = readdirSync(dir).filter((f) => f.endsWith('.json') && ID_RE.test(f.slice(0, -5)));
   const useHistory = !process.argv.includes('--no-history');
@@ -65,6 +79,7 @@ export function main() {
     return;
   }
   const target = join(dir, 'index.json');
+  writeThumbnails(index, { check: process.argv.includes('--check') });
   const next = `${JSON.stringify(index, null, 2)}\n`;
   let previous;
   try { previous = readFileSync(target, 'utf8'); } catch (error) { if (error.code !== 'ENOENT') throw error; }

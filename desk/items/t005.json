@@ -1,14 +1,35 @@
 {
   "item_id": "t005",
-  "title": "Joinery Offcuts - Bronze",
-  "brief": "Pack the 12 cuts defined in sets/joinery.json into a strip 8 units wide. Use at most 78 units of length.\n\nA warm-up. Scan left to right and place each cut at the first available integer position. Keeping bounding boxes apart is enough for this target.\n\nUse docs/FORMAT.md to write one file at layouts/t005.json. Check with node tools/desk-check/local.mjs layouts/t005.json. Open a pull request titled t005.",
-  "acceptance": "One new file at layouts/t005.json, at most 4,096 bytes. Use every fixed piece once on the integer grid. Stay inside the strip, keep piece interiors disjoint, use at most 78 units of length, and submit a layout distinct from those already merged. The local check must print ACCEPTED.",
-  "points": 10,
+  "title": "Joinery Offcuts - Starter",
+  "brief": "Find a mate for the inset shoulder of Joinery cut-02 and arrange the other ten cuts around it. The sheet will show how much stock a single well-placed shoulder can save.\n\nThe starter sheet has a nominal length limit of 78. Place all 12 pieces from Joinery Offcuts once on the integer grid, inside a strip 8 units wide. Keep interiors disjoint and use at most 50 length units to meet the 82% fill minimum. Join at least 2 distinct pairs of cuts along a diagonal edge for a positive length. Reach 35% pair distance from every sheet. Use the higher minimum for peers admitted under the new rules.\n\nUse docs/FORMAT.md and docs/QUALITY.md to write one file at layouts/t005.json. Check with node tools/desk-check/local.mjs layouts/t005.json. Open a pull request titled t005.",
+  "acceptance": "One file at layouts/t005.json, at most 4,096 bytes. Place all 12 pieces from Joinery Offcuts once on the integer grid, inside a strip 8 units wide. Keep interiors disjoint and use at most 50 length units to meet the 82% fill minimum. Join at least 2 distinct pairs of cuts along a diagonal edge for a positive length. Reach 35% pair distance from every sheet. Use the higher minimum for peers admitted under the new rules. Exact copies fail. The local check must print ACCEPTED.",
+  "points": 1,
   "slot_path": "layouts/t005.json",
   "check_kind": "auto",
   "depends_on": [],
   "spec": {
     "set": "joinery",
-    "target_length": 78
+    "target_length": 78,
+    "quality": {
+      "fill": 82,
+      "diagonals": 2,
+      "distance": 35
+    }
+  },
+  "detail": {
+    "summary": "Find a mate for the inset shoulder of Joinery cut-02 and arrange the other ten cuts around it. The sheet will show how much stock a single well-placed shoulder can save.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "why": "Fit 12 cut profiles and check that their order clears the neighbouring sheets."
+    },
+    "preview": "thumbs/slot-t005.svg",
+    "needs": [
+      "Place all 12 pieces from Joinery Offcuts once on the integer grid, inside a strip 8 units wide.",
+      "Keep interiors disjoint and use at most 50 length units to meet the 82% fill minimum.",
+      "Join at least 2 distinct pairs of cuts along a diagonal edge for a positive length.",
+      "Reach 35% pair distance from every sheet. Use the higher minimum for peers admitted under the new rules."
+    ]
   }
 }

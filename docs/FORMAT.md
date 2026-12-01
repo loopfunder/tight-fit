@@ -4,7 +4,8 @@ Contribute one regular UTF-8 JSON file at the open sheet's `slot_path`.
 The base item in `desk/items/<id>.json` gives you `spec.set` and
 `spec.target_length`. Look up the width and piece outlines in
 `sets/<set>.json`. The strip starts at the top left. Its length runs right
-along x, and its fixed width runs down along y.
+along x, and its fixed width runs down along y. The item’s `spec.quality` sets
+the required material fill, diagonal seam count and pair distance. [Quality guide](QUALITY.md)
 
 ## Complete example
 
@@ -74,7 +75,7 @@ Each placement object contains these fields.
 | `x`, `y` | Whole numbers from 0 through 512. These place the minimum x and minimum y of the turned outline at `(x, y)`. That corner of its bounding box can be outside the polygon. |
 
 Use only the listed fields. Write numbers as plain unsigned JSON integer
-tokens, such as `0` or `12`, with no decimal point, exponent, minus sign or
+literals, such as `0` or `12`, with no decimal point, exponent, minus sign or
 leading zeros. The file must be at most 4,096 bytes. Use strict JSON with no
 BOM, NUL, comments, trailing data, repeated keys, or keys named `__proto__`,
 `constructor` or `prototype`. The top object, array and placement objects
@@ -97,7 +98,7 @@ are the only three nesting levels.
   diagonal mirrors. The comparison uses each piece's full boundary,
   regardless of title, slot, set name, order, labels or equivalent
   `turn`/`flip` spellings. Swapping identical pieces leaves a copy.
-  Moving a piece relative to the others can create a distinct layout.
+  Every new layout must also meet the minimum pair distance from the merged collection.
 - The base registry, item data and outlines must be available and valid.
   Fixtures are bounded to 24 pieces, 16 vertices per piece, and coordinates
   from 0 through 64. Verification also caps pair comparisons at 60,000 per
@@ -106,7 +107,7 @@ are the only three nesting levels.
 
 For maintainers, each base item, set and project configuration must be a
 regular UTF-8 JSON file of at most 65,536 bytes and 12 nesting levels.
-Use unique keys and unsigned integer tokens for its numbers. A straight
+Use unique keys and unsigned integer literals for its numbers. A straight
 edge may include intermediate vertices within the 16-vertex limit. Repeated
 adjacent points, backtracking, self-intersection and zero area are invalid.
 Two equivalent layouts already in the merged registry invalidate the check.
@@ -132,13 +133,4 @@ the item, the outlines and the merged layouts to make its decision.
 
 ## Packing tips
 
-For bronze, place pieces in id order and try the leftmost integer x, then
-the topmost y, trying orientations that fit within the width. Bounding-box
-separation is sufficient. Prefer a shorter box when several orientations fit.
-If the result duplicates a merged arrangement, vary the piece order.
-
-For silver, try several cut orders and allow bounding boxes to overlap while
-keeping polygon interiors apart. For gold, calculate the area lower bound
-and look for complementary profiles that fill a rectangular section of the
-strip. Rotating or mirroring the whole sheet can only reproduce a copy.
-Vary the relative positions of the groups to make your own arrangement.
+Begin by fitting two complementary cuts along a sloping edge. Check the strip area as you add groups, then try a different group order and facing before submitting. The quality guide gives the effective length limits, explains which changes survive comparison and links to passing and rejected layouts for each tier. [Quality guide](QUALITY.md)

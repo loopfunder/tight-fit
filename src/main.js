@@ -80,7 +80,14 @@ function renderDetail(entry) {
   byId('sheet-number').textContent = `Sheet ${entry.id.slice(1)}`;
   heading.textContent = entry.title;
   document.title = `${entry.title} · Tight Fit`;
-  byId('layout-author').textContent = `By ${entry.author}`;
+  byId('layout-author').textContent = entry.author === 'unknown' ? 'Maker credit unavailable in this export' : `By ${entry.author}`;
+  const minimum = Math.ceil(entry.area2 / (2 * entry.width));
+  const unused = entry.length * entry.width - entry.area2 / 2;
+  const largest = entry.polygons.reduce((best, cut) =>
+    Math.abs(signedArea2(cut.vertices)) > Math.abs(signedArea2(best.vertices)) ? cut : best);
+  const fit = unused === 0 ? `Every square unit is occupied. This sheet reaches the shortest possible length of ${minimum}.`
+    : `The outlines leave ${unused} square units of open stock. Their combined area alone needs a strip at least ${minimum} units long.`;
+  byId('packing-note').textContent = `${fit} Inspect ${largest.id}, the largest cut at ${Math.abs(signedArea2(largest.vertices)) / 2} square units.`;
   byId('strip-content').style.setProperty('--fit-width', `${entry.length * 194 / entry.width}px`);
   byId('strip-art').replaceChildren(drawing(entry, true));
   picker.replaceChildren(...entry.polygons.map(cut => new Option(cut.id, cut.id)));
@@ -110,10 +117,14 @@ function card(entry, viewLayout) {
   const info = html('div', 'card-header');
   info.append(html('span', null, entry.setTitle), html('span', null, entry.id.toUpperCase()));
   const thumbnail = html('div', 'thumbnail');
-  thumbnail.append(drawing(entry, false));
+  const image = html('img');
+  image.src = `./thumbs/${entry.id}.svg`;
+  image.alt = `Packing plan of ${entry.title}`;
+  image.loading = 'lazy';
+  thumbnail.append(image);
   const footer = html('div', 'card-footer');
   const text = html('div');
-  text.append(html('h3', null, entry.title), html('p', null, `By ${entry.author}`));
+  text.append(html('h3', null, entry.title), html('p', null, entry.author === 'unknown' ? 'Maker credit unavailable' : `By ${entry.author}`));
   const meta = html('div', 'card-metrics');
   meta.append(html('span', null, `${entry.length} × ${entry.width} units`), html('span', null, `${entry.pieces} cuts · ${fillPercent(entry)} fill`));
   footer.append(text);
@@ -129,7 +140,42 @@ function card(entry, viewLayout) {
   return item;
 }
 
-const { entries, preview } = await loadGallery();
+function slotCard(slot) {
+  const { detail } = slot;
+  const row = html('li', 'slot-card');
+  const header = html('div', 'card-header');
+  header.append(html('span', null, slot.id.toUpperCase()), html('span', null, detail.tier));
+  const image = html('img', 'slot-study');
+  image.src = './' + detail.preview;
+  image.alt = `Cut profile study for ${slot.setTitle}, sheet ${slot.id}`;
+  image.loading = 'lazy';
+  const body = html('div', 'brief-body');
+  body.append(html('h3', null, slot.title), html('p', null, detail.summary));
+  const details = html('details');
+  const needs = html('ul');
+  needs.append(...detail.needs.map(line => html('li', null, line)));
+  details.append(html('summary', null, 'Sheet requirements'), needs, html('p', null, detail.effort.why));
+  body.append(details);
+  const footer = html('div', 'slot-action');
+  const link = html('a', null, 'Add this piece with your own agent');
+  link.href = 'https://loopfunder.com/help-build/tight-fit';
+  footer.append(html('span', 'card-metrics', `About ${detail.effort.minutes} min · ${detail.effort.model} model`), link);
+  row.append(header, image, body, footer);
+  return row;
+}
+
+const { entries, preview, openSlots } = await loadGallery();
+if (openSlots) {
+  const select = byId('tier-filter');
+  function renderSlots() {
+    const slots = openSlots.filter(slot => select.value === 'all' || slot.detail.tier === select.value);
+    byId('open-slots').replaceChildren(...slots.map(slotCard));
+    byId('slot-count').textContent = slots.length === 1 ? '1 open sheet' : `${slots.length} open sheets`;
+  }
+  select.addEventListener('change', renderSlots);
+  byId('commissions').hidden = false;
+  renderSlots();
+}
 byId('status').className = 'status';
 if (entries.length === 0) {
   byId('status').textContent = preview ? 'The layout drawer could not be opened. Reload the page to try again.' : 'The drawer is empty. The first checked layout will appear here.';
@@ -140,7 +186,7 @@ if (entries.length === 0) {
     byId('status').hidden = true;
   }
   byId('workshop-count').textContent = `${String(entries.length).padStart(2, '0')} checked ${entries.length === 1 ? 'layout' : 'layouts'}`;
-  const newestFirst = [...entries].reverse();
+  const newestFirst = [...entries].reverse().sort((a, b) => Number(b.tier === 'showcase') - Number(a.tier === 'showcase'));
   const gallery = byId('gallery');
   const update = () => {
     const active = selectedLayout(newestFirst, location.hash);

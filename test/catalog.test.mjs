@@ -9,7 +9,7 @@ const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const readJSON = (path) => JSON.parse(read(path));
 const itemsPath = new URL('desk/items/', root).pathname;
 
-test('the desk has exactly 30 open sheets, 3 seeds and all 9 set and tier combinations', async () => {
+test('the desk has exactly 30 contribution sheets, 3 seeds and all 9 set and tier combinations', async () => {
   const { buildAllItems } = await import('../tools/desk-check/make-items.mjs');
   const items = buildAllItems();
   const expectedIds = Array.from({ length: 33 }, (_, i) => `t${String(i + 1).padStart(3, '0')}`);
@@ -36,38 +36,48 @@ test('the desk has exactly 30 open sheets, 3 seeds and all 9 set and tier combin
     assert.equal(item.check_kind, 'auto');
     const { setName, preparedSet, target } = loadSpec(itemsPath, id);
     assert.equal(setName, item.spec.set);
-    assert.equal(target, item.spec.target_length);
-    if (item.points === 0) continue;
-    const tiers = combinations.get(setName) ?? { count: preparedSet.pieces.size, points: new Map() };
-    const lengths = tiers.points.get(item.points) ?? new Set();
-    lengths.add(target);
-    tiers.points.set(item.points, lengths);
-    combinations.set(setName, tiers);
+    const originalTargets = { bench: [26, 19, 15], joinery: [78, 56, 41], mill: [192, 136, 102] };
+    const targetBand = id <= 't003' || id >= 't024' ? 2 : id < 't014' ? 0 : 1;
+    assert.equal(target, originalTargets[setName][targetBand]);
+    const { detail } = item;
+    assert.ok(detail, `missing detail in ${id}`);
+    assert.deepEqual(Object.keys(detail).sort(), ['effort', 'needs', 'preview', 'summary', 'tier']);
+    assert.ok(detail.summary.length >= 20 && detail.summary.length <= 600);
+    assert.equal(detail.preview, `thumbs/slot-${id}.svg`);
+    assert.deepEqual(Object.keys(detail.effort).sort(), ['minutes', 'model', 'why']);
+    assert.ok(Number.isInteger(detail.effort.minutes) && detail.effort.minutes >= 1 && detail.effort.minutes <= 600);
+    assert.ok(['light', 'standard', 'heavy'].includes(detail.effort.model));
+    assert.ok(detail.effort.why.length > 0 && detail.effort.why.length <= 200);
+    assert.ok(detail.needs.length >= 1 && detail.needs.length <= 8);
+    assert.ok(detail.needs.every(line => line.length > 0 && line.length <= 120 && !line.includes('\n')));
+    const level = ['starter', 'standard', 'showcase'].indexOf(detail.tier);
+    assert.ok(level >= 0);
+    assert.deepEqual(item.spec.quality, {
+      fill: [82, 92, 100][level],
+      diagonals: Math.ceil(preparedSet.pieces.size / [6, 3, 2][level]),
+      distance: [35, 38, 40][level],
+    });
+    assert.equal(item.points, id <= 't003' ? 0 : [1, 3, 6][level]);
+    if (item.points) {
+      if (!combinations.has(setName)) combinations.set(setName, new Set());
+      combinations.get(setName).add(detail.tier);
+    }
   }
-  for (const [points, start] of [[10, 3], [20, 13], [30, 23]]) {
-    assert.equal(items.filter((item) => item.points === points).length, 10);
-    assert.ok(items.slice(start, start + 10).every((item) => item.points === points));
-  }
-  assert.deepEqual([...combinations.values()].map((s) => s.count).sort((a, b) => a - b), [6, 12, 24]);
-  for (const { points } of combinations.values()) {
-    assert.deepEqual([...points.keys()], [10, 20, 30]);
-    for (const lengths of points.values()) assert.equal(lengths.size, 1);
-    assert.ok([...points.get(10)][0] > [...points.get(20)][0]);
-    assert.ok([...points.get(20)][0] > [...points.get(30)][0]);
-  }
+  assert.equal(new Set(items.map(item => item.detail.summary)).size, 33);
+  assert.deepEqual(items.slice(0, 3).map(i => i.detail.tier), ['starter', 'standard', 'showcase']);
+  assert.equal(combinations.size, 3);
+  for (const tiers of combinations.values()) assert.deepEqual([...tiers].sort(), ['showcase', 'standard', 'starter']);
+  const offered = items.filter(item => item.points);
+  assert.ok(offered.filter(i => i.detail.tier === 'standard').length >= offered.length / 3);
+  assert.ok(offered.filter(i => i.detail.tier === 'showcase').length >= offered.length / 6);
 });
 
-test('all published layouts pass against their base limits and one another', () => {
-  const existing = [];
-  const files = readdirSync(new URL('layouts/', root)).filter((name) => ID_RE.test(name.replace(/\.json$/, ''))).sort();
-  assert.deepEqual(files.slice(0, 3), ['t001.json', 't002.json', 't003.json']);
-  for (const name of files) {
-    const id = name.slice(0, -5);
+test('the three workshop seeds meet their assigned quality limits and tile the strip', () => {
+  for (const id of ['t001', 't002', 't003']) {
     const spec = loadSpec(itemsPath, id);
-    const result = checkLayout(read(`layouts/${name}`), { expectedId: id, ...spec, existing });
+    const result = checkLayout(read(`layouts/${id}.json`), { expectedId: id, ...spec });
     assert.ok(result.ok, result.errors.join(' '));
-    if (name <= 't003.json') assert.equal(result.stats.area2, 2 * result.stats.width * result.stats.length);
-    existing.push({ name, key: result.key });
+    assert.equal(result.stats.area2, 2 * result.stats.width * result.stats.length);
   }
 });
 

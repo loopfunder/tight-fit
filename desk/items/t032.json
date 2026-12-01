@@ -1,14 +1,35 @@
 {
   "item_id": "t032",
-  "title": "Joinery Offcuts - Gold",
-  "brief": "Pack the 12 cuts defined in sets/joinery.json into a strip 8 units wide. Use at most 41 units of length.\n\nLook for matching edges and plan groups of cuts before placing them. This target packs the full strip area.\n\nUse docs/FORMAT.md to write one file at layouts/t032.json. Check with node tools/desk-check/local.mjs layouts/t032.json. Open a pull request titled t032.",
-  "acceptance": "One new file at layouts/t032.json, at most 4,096 bytes. Use every fixed piece once on the integer grid. Stay inside the strip, keep piece interiors disjoint, use at most 41 units of length, and submit a layout distinct from those already merged. The local check must print ACCEPTED.",
-  "points": 30,
+  "title": "Joinery Offcuts - Showcase",
+  "brief": "Fit all twelve Joinery cuts while alternating which edge the deeper shoulder faces. The changes in direction give visitors a route through a fully occupied strip.\n\nThe showcase sheet has a nominal length limit of 41. Place all 12 pieces from Joinery Offcuts once on the integer grid, inside a strip 8 units wide. Keep interiors disjoint and use at most 41 length units to meet the 100% fill minimum. Join at least 6 distinct pairs of cuts along a diagonal edge for a positive length. Reach 40% pair distance from every sheet. Use the higher minimum for peers admitted under the new rules.\n\nUse docs/FORMAT.md and docs/QUALITY.md to write one file at layouts/t032.json. Check with node tools/desk-check/local.mjs layouts/t032.json. Open a pull request titled t032.",
+  "acceptance": "One file at layouts/t032.json, at most 4,096 bytes. Place all 12 pieces from Joinery Offcuts once on the integer grid, inside a strip 8 units wide. Keep interiors disjoint and use at most 41 length units to meet the 100% fill minimum. Join at least 6 distinct pairs of cuts along a diagonal edge for a positive length. Reach 40% pair distance from every sheet. Use the higher minimum for peers admitted under the new rules. Exact copies fail. The local check must print ACCEPTED.",
+  "points": 6,
   "slot_path": "layouts/t032.json",
   "check_kind": "auto",
   "depends_on": [],
   "spec": {
     "set": "joinery",
-    "target_length": 41
+    "target_length": 41,
+    "quality": {
+      "fill": 100,
+      "diagonals": 6,
+      "distance": 40
+    }
+  },
+  "detail": {
+    "summary": "Fit all twelve Joinery cuts while alternating which edge the deeper shoulder faces. The changes in direction give visitors a route through a fully occupied strip.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 28,
+      "model": "heavy",
+      "why": "Find a gapless tiling with 6 sloping joints and enough rearranged pairs to clear the archive."
+    },
+    "preview": "thumbs/slot-t032.svg",
+    "needs": [
+      "Place all 12 pieces from Joinery Offcuts once on the integer grid, inside a strip 8 units wide.",
+      "Keep interiors disjoint and use at most 41 length units to meet the 100% fill minimum.",
+      "Join at least 6 distinct pairs of cuts along a diagonal edge for a positive length.",
+      "Reach 40% pair distance from every sheet. Use the higher minimum for peers admitted under the new rules."
+    ]
   }
 }

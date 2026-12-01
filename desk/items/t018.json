@@ -1,14 +1,35 @@
 {
   "item_id": "t018",
-  "title": "Mill Run - Silver",
-  "brief": "Pack the 24 cuts defined in sets/mill.json into a strip 10 units wide. Use at most 136 units of length.\n\nTry several piece orders and allow bounding boxes to meet and nest where the outlines permit it.\n\nUse docs/FORMAT.md to write one file at layouts/t018.json. Check with node tools/desk-check/local.mjs layouts/t018.json. Open a pull request titled t018.",
-  "acceptance": "One new file at layouts/t018.json, at most 4,096 bytes. Use every fixed piece once on the integer grid. Stay inside the strip, keep piece interiors disjoint, use at most 136 units of length, and submit a layout distinct from those already merged. The local check must print ACCEPTED.",
-  "points": 20,
+  "title": "Mill Run - Standard",
+  "brief": "Run a Mill study with the narrow groups together near one end. The contrast with the broad groups makes it easy to compare how the same ten-unit width serves both.\n\nThe standard sheet has a nominal length limit of 136. Place all 24 pieces from Mill Run once on the integer grid, inside a strip 10 units wide. Keep interiors disjoint and use at most 110 length units to meet the 92% fill minimum. Join at least 8 distinct pairs of cuts along a diagonal edge for a positive length. Reach 38% pair distance from every sheet. Use the higher minimum for peers admitted under the new rules.\n\nUse docs/FORMAT.md and docs/QUALITY.md to write one file at layouts/t018.json. Check with node tools/desk-check/local.mjs layouts/t018.json. Open a pull request titled t018.",
+  "acceptance": "One file at layouts/t018.json, at most 4,096 bytes. Place all 24 pieces from Mill Run once on the integer grid, inside a strip 10 units wide. Keep interiors disjoint and use at most 110 length units to meet the 92% fill minimum. Join at least 8 distinct pairs of cuts along a diagonal edge for a positive length. Reach 38% pair distance from every sheet. Use the higher minimum for peers admitted under the new rules. Exact copies fail. The local check must print ACCEPTED.",
+  "points": 3,
   "slot_path": "layouts/t018.json",
   "check_kind": "auto",
   "depends_on": [],
   "spec": {
     "set": "mill",
-    "target_length": 136
+    "target_length": 136,
+    "quality": {
+      "fill": 92,
+      "diagonals": 8,
+      "distance": 38
+    }
+  },
+  "detail": {
+    "summary": "Run a Mill study with the narrow groups together near one end. The contrast with the broad groups makes it easy to compare how the same ten-unit width serves both.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 25,
+      "model": "standard",
+      "why": "Try several group orders and facings to hold 92% fill with 8 sloping joints."
+    },
+    "preview": "thumbs/slot-t018.svg",
+    "needs": [
+      "Place all 24 pieces from Mill Run once on the integer grid, inside a strip 10 units wide.",
+      "Keep interiors disjoint and use at most 110 length units to meet the 92% fill minimum.",
+      "Join at least 8 distinct pairs of cuts along a diagonal edge for a positive length.",
+      "Reach 38% pair distance from every sheet. Use the higher minimum for peers admitted under the new rules."
+    ]
   }
 }

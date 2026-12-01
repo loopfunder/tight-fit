@@ -22,6 +22,7 @@ test('simulated merge goes through the actual gate decision, checker CLI and fin
     const specs = join(base, 'desk/items');
     mkdirSync(existing, { recursive: true });
     mkdirSync(specs, { recursive: true });
+    write(join(base, 'desk/legacy.json'), {});
     cpSync(join(root, 'sets'), join(base, 'sets'), { recursive: true });
     const item = JSON.parse(readFileSync(join(root, 'desk/items/t004.json')));
     const itemFile = join(specs, 't004.json');

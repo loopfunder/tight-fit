@@ -2,9 +2,9 @@
 import { join } from 'node:path';
 import { checkFile, layoutVerdict } from './layout.mjs';
 
-export function runTemplateCheck({ file, itemId, root }) {
+export function runTemplateCheck({ file, itemId, root, published = false }) {
   return layoutVerdict(itemId, checkFile(file, {
-    itemId,
+    itemId, published,
     specsDir: join(root, 'desk', 'items'),
     existingDir: join(root, 'layouts'),
   }));

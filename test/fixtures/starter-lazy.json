@@ -1,0 +1,42 @@
+{
+  "id": "t010",
+  "title": "Spaced Bench",
+  "placements": [
+    {
+      "piece": "cut-01",
+      "turn": 0,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "piece": "cut-06",
+      "turn": 270,
+      "x": 0,
+      "y": 2
+    },
+    {
+      "piece": "cut-02",
+      "turn": 90,
+      "x": 8,
+      "y": 3
+    },
+    {
+      "piece": "cut-05",
+      "turn": 180,
+      "x": 8,
+      "y": 0
+    },
+    {
+      "piece": "cut-03",
+      "turn": 0,
+      "x": 13,
+      "y": 2
+    },
+    {
+      "piece": "cut-04",
+      "turn": 270,
+      "x": 13,
+      "y": 0
+    }
+  ]
+}

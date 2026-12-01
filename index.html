@@ -47,6 +47,7 @@
             <div class="inspect"><label for="cut-picker">Inspect cut</label><select id="cut-picker"></select><output id="cut-info" for="cut-picker"></output></div>
           </div>
           <div class="record"><p id="layout-source" class="kicker"></p><h2 id="layout-title" tabindex="-1"></h2><p id="layout-author" class="byline"></p>
+            <p class="packing-note" id="packing-note"></p>
             <dl id="metrics" class="metrics"></dl>
             <div class="record-links"><button id="copy" type="button">Copy link</button><a id="data-link">Layout file <span aria-hidden="true">↗</span></a></div>
             <span id="copy-status" role="status"></span><input id="manual-link" aria-label="Layout link to copy" readonly hidden>
@@ -57,7 +58,15 @@
         <div class="collection-header"><h2 id="collection-title">The layout archive</h2><span id="workshop-count" class="serial"></span></div>
         <ul id="gallery" class="gallery"></ul>
       </section>
-      <aside class="admission"><span class="check" aria-hidden="true">✓</span><p><strong>How a layout gets in.</strong> A program checks the shapes, their spacing and the strip length. If the layout passes, it joins the collection. Nobody approves it by hand.</p></aside>
+      <section id="commissions" class="collection" aria-labelledby="commission-title" hidden>
+        <div class="collection-header"><h2 id="commission-title">Open cutting sheets</h2>
+          <label class="tier-select">Tier <select id="tier-filter"><option value="all">All tiers</option><option value="starter">Starter</option><option value="standard">Standard</option><option value="showcase">Showcase</option></select></label>
+        </div>
+        
+        <p class="serial" id="slot-count" role="status"></p>
+        <ul class="gallery" id="open-slots"></ul>
+      </section>
+      <aside class="admission"><span class="check" aria-hidden="true">✓</span><p><strong>Your name on a verified packing record.</strong> A program checks the shapes, their spacing and the strip length. If the layout passes, it joins the collection. Nobody approves it by hand.</p></aside>
     </main>
     <footer class="frame footer"><span>Loopfunder / Tight Fit</span><nav aria-label="Licences and source"><a href="./LICENSE-LAYOUTS">Layouts: CC BY 4.0</a><a href="./LICENSE">Code: Apache 2.0</a><a href="./src/main.js">Viewer source</a></nav></footer>
   </body>

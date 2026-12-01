@@ -231,6 +231,7 @@ function sandbox(t) {
   mkdirSync(existingDir);
   cpSync(join(root, 'desk/items'), specsDir, { recursive: true });
   cpSync(join(root, 'sets'), join(dir, 'sets'), { recursive: true });
+  writeFileSync(join(dir, 'desk/legacy.json'), '{}');
   const file = join(dir, 'candidate.json');
   const data = read('layouts/t001.json');
   data.id = 't004';
@@ -519,7 +520,7 @@ test('maximum-size legal layouts finish with a populated catalog in a bounded ch
   writeFileSync(join(dir, 'sets/limits.json'), JSON.stringify(fixture));
   for (let slot = 1; slot <= 33; slot++) {
     const id = 't' + String(slot).padStart(3, '0');
-    const placements = fixture.pieces.map(({ id }, j) => sample(id, 3 * j + (j === 23 ? slot : 0)));
+    const placements = fixture.pieces.map(({ id }, j) => sample(id, j === 23 ? 69 + slot : (slot === 33 ? 4 : 3) * j));
     const data = { ...layoutOf(placements), id };
     const bytes = JSON.stringify(data).padEnd(4096);
     assert.equal(Buffer.byteLength(bytes), 4096);
@@ -528,7 +529,7 @@ test('maximum-size legal layouts finish with a populated catalog in a bounded ch
       JSON.stringify({
         item_id: id,
         slot_path: 'layouts/' + id + '.json',
-        spec: { set: 'limits', target_length: 158 },
+        spec: { set: 'limits', target_length: 158, quality: { fill: 1, diagonals: 0, distance: 1 } },
       }),
     );
     writeFileSync(slot === 33 ? file : join(existingDir, id + '.json'), bytes);
@@ -560,7 +561,7 @@ test('maximum-size legal layouts finish with a populated catalog in a bounded ch
   assert.match(check(makeSet([extra], 64), single, 64).errors[0], /vertices/);
 });
 
-test('a single-unit change in relative spacing is a legitimate bronze layout', (t) => {
+test('geometry and quality both constrain changes to the spacing of complete modules', (t) => {
   const { file, data, existingDir, inspect } = sandbox(t);
   cpSync(join(root, 'layouts/t001.json'), join(existingDir, 't001.json'));
   assert.match(inspect().errors[0], /copy/);
@@ -568,10 +569,12 @@ test('a single-unit change in relative spacing is a legitimate bronze layout', (
   assert.equal(right.length, 2);
   for (const p of right) p.x++;
   writeFileSync(file, JSON.stringify(data));
+  assert.match(inspect().errors[0], /distance.*0\.00%/);
+  rmSync(join(existingDir, 't001.json'));
   assert.equal(inspect().stats?.length, 16);
   for (const p of data.placements) p.x += 10;
   writeFileSync(file, JSON.stringify(data));
-  assert.equal(inspect().stats?.length, 26);
+  assert.match(inspect().errors[0], /fill.*82/);
   for (const p of data.placements) p.x++;
   writeFileSync(file, JSON.stringify(data));
   assert.match(inspect().errors[0], /used length 27.*target 26/);
@@ -623,7 +626,7 @@ test('the independent judge accepts the seeds and optional local witnesses again
 test('a verdict for an open sheet must be refreshed after another sheet merges', (t) => {
   const { file, data, specsDir, existingDir, inspect } = sandbox(t);
   cpSync(join(root, 'layouts/t001.json'), join(existingDir, 't001.json'));
-  for (const p of data.placements.filter((p) => p.x === 9)) p.x++;
+  data.placements = read('test/fixtures/starter-pass.json').placements;
   writeFileSync(file, JSON.stringify(data));
   assert.equal(inspect().ok, true);
   const peer = { ...data, id: 't007', title: 'Another workshop' };

@@ -1,0 +1,162 @@
+{
+  "id": "t024",
+  "title": "Turnback Ribbon",
+  "placements": [
+    {
+      "piece": "cut-05",
+      "turn": 180,
+      "x": 0,
+      "y": 4
+    },
+    {
+      "piece": "cut-20",
+      "turn": 90,
+      "flip": true,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "piece": "cut-11",
+      "turn": 0,
+      "flip": true,
+      "x": 8,
+      "y": 2
+    },
+    {
+      "piece": "cut-14",
+      "turn": 90,
+      "x": 8,
+      "y": 0
+    },
+    {
+      "piece": "cut-12",
+      "turn": 90,
+      "x": 19,
+      "y": 0
+    },
+    {
+      "piece": "cut-13",
+      "turn": 0,
+      "flip": true,
+      "x": 19,
+      "y": 2
+    },
+    {
+      "piece": "cut-09",
+      "turn": 0,
+      "x": 31,
+      "y": 0
+    },
+    {
+      "piece": "cut-16",
+      "turn": 270,
+      "flip": true,
+      "x": 31,
+      "y": 2
+    },
+    {
+      "piece": "cut-07",
+      "turn": 180,
+      "flip": true,
+      "x": 41,
+      "y": 0
+    },
+    {
+      "piece": "cut-18",
+      "turn": 270,
+      "x": 41,
+      "y": 3
+    },
+    {
+      "piece": "cut-08",
+      "turn": 270,
+      "x": 50,
+      "y": 3
+    },
+    {
+      "piece": "cut-17",
+      "turn": 180,
+      "flip": true,
+      "x": 50,
+      "y": 0
+    },
+    {
+      "piece": "cut-02",
+      "turn": 270,
+      "flip": true,
+      "x": 59,
+      "y": 3
+    },
+    {
+      "piece": "cut-23",
+      "turn": 0,
+      "x": 59,
+      "y": 0
+    },
+    {
+      "piece": "cut-04",
+      "turn": 270,
+      "x": 65,
+      "y": 4
+    },
+    {
+      "piece": "cut-21",
+      "turn": 180,
+      "flip": true,
+      "x": 65,
+      "y": 0
+    },
+    {
+      "piece": "cut-10",
+      "turn": 0,
+      "flip": true,
+      "x": 72,
+      "y": 0
+    },
+    {
+      "piece": "cut-15",
+      "turn": 90,
+      "x": 73,
+      "y": 0
+    },
+    {
+      "piece": "cut-06",
+      "turn": 270,
+      "x": 82,
+      "y": 0
+    },
+    {
+      "piece": "cut-19",
+      "turn": 180,
+      "flip": true,
+      "x": 82,
+      "y": 2
+    },
+    {
+      "piece": "cut-01",
+      "turn": 180,
+      "x": 90,
+      "y": 3
+    },
+    {
+      "piece": "cut-24",
+      "turn": 90,
+      "flip": true,
+      "x": 90,
+      "y": 0
+    },
+    {
+      "piece": "cut-03",
+      "turn": 0,
+      "flip": true,
+      "x": 95,
+      "y": 3
+    },
+    {
+      "piece": "cut-22",
+      "turn": 90,
+      "x": 95,
+      "y": 0
+    }
+  ]
+}

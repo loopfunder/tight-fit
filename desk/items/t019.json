@@ -1,14 +1,35 @@
 {
   "item_id": "t019",
-  "title": "Bench Cuts - Silver",
-  "brief": "Pack the 6 cuts defined in sets/bench.json into a strip 6 units wide. Use at most 19 units of length.\n\nTry several piece orders and allow bounding boxes to meet and nest where the outlines permit it.\n\nUse docs/FORMAT.md to write one file at layouts/t019.json. Check with node tools/desk-check/local.mjs layouts/t019.json. Open a pull request titled t019.",
-  "acceptance": "One new file at layouts/t019.json, at most 4,096 bytes. Use every fixed piece once on the integer grid. Stay inside the strip, keep piece interiors disjoint, use at most 19 units of length, and submit a layout distinct from those already merged. The local check must print ACCEPTED.",
-  "points": 20,
+  "title": "Bench Cuts - Standard",
+  "brief": "Put a Bench diagonal near the left end and turn the next pair so its steps face the opposite edge. The short strip lets a visitor see both decisions at once.\n\nThe standard sheet has a nominal length limit of 19. Place all 6 pieces from Bench Cuts once on the integer grid, inside a strip 6 units wide. Keep interiors disjoint and use at most 16 length units to meet the 92% fill minimum. Join at least 2 distinct pairs of cuts along a diagonal edge for a positive length. Reach 38% pair distance from every sheet. Use the higher minimum for peers admitted under the new rules.\n\nUse docs/FORMAT.md and docs/QUALITY.md to write one file at layouts/t019.json. Check with node tools/desk-check/local.mjs layouts/t019.json. Open a pull request titled t019.",
+  "acceptance": "One file at layouts/t019.json, at most 4,096 bytes. Place all 6 pieces from Bench Cuts once on the integer grid, inside a strip 6 units wide. Keep interiors disjoint and use at most 16 length units to meet the 92% fill minimum. Join at least 2 distinct pairs of cuts along a diagonal edge for a positive length. Reach 38% pair distance from every sheet. Use the higher minimum for peers admitted under the new rules. Exact copies fail. The local check must print ACCEPTED.",
+  "points": 3,
   "slot_path": "layouts/t019.json",
   "check_kind": "auto",
   "depends_on": [],
   "spec": {
     "set": "bench",
-    "target_length": 19
+    "target_length": 19,
+    "quality": {
+      "fill": 92,
+      "diagonals": 2,
+      "distance": 38
+    }
+  },
+  "detail": {
+    "summary": "Put a Bench diagonal near the left end and turn the next pair so its steps face the opposite edge. The short strip lets a visitor see both decisions at once.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 12,
+      "model": "standard",
+      "why": "Try several group orders and facings to hold 92% fill with 2 sloping joints."
+    },
+    "preview": "thumbs/slot-t019.svg",
+    "needs": [
+      "Place all 6 pieces from Bench Cuts once on the integer grid, inside a strip 6 units wide.",
+      "Keep interiors disjoint and use at most 16 length units to meet the 92% fill minimum.",
+      "Join at least 2 distinct pairs of cuts along a diagonal edge for a positive length.",
+      "Reach 38% pair distance from every sheet. Use the higher minimum for peers admitted under the new rules."
+    ]
   }
 }

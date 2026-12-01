@@ -5,11 +5,14 @@ the pieces of a fixed set and fits inside a strip of fixed width. Use the
 workshop to compare lengths, inspect how pieces nest and see how much strip
 each layout fills.
 
+**Your name on a verified packing record.** The Tight Fit gallery shows your public handle beside the accepted layout where visitors compare how it uses the strip. The credit stays with that layout in the record history and appears on your contributor page.
+
 ## Add a layout
 
 1. [Choose an open sheet through Loopfunder](https://loopfunder.com/help-build/tight-fit).
 2. Find its piece set and target in `desk/items/<id>.json`. Read
-   [the layout format](docs/FORMAT.md) and save a single file at the item's
+   [the quality guide](docs/QUALITY.md) for the fill, diagonal seam and distance requirements. Use
+   [the layout format](docs/FORMAT.md) to save a single file at the item's
    `slot_path`, such as `layouts/t004.json`.
 3. Run `npm run check -- layouts/t004.json`. Look for `ACCEPTED:`.
 4. Open a pull request titled exactly with the sheet id. Follow

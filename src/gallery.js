@@ -19,6 +19,7 @@ export function fromSeed(layout, set, setName) {
     id: placement.piece, vertices: transform(pieces.get(placement.piece), placement),
   })).sort((a, b) => a.id.localeCompare(b.id, 'en'));
   return {
+    tier: { t001: 'starter', t002: 'standard', t003: 'showcase' }[layout.id],
     id: layout.id, title: layout.title, author: 'Loopfunder', set: setName, setTitle: set.title,
     length: bounds(polygons.flatMap((polygon) => polygon.vertices)).right,
     width: set.width, pieces: polygons.length,
@@ -60,7 +61,7 @@ export async function loadGallery() {
         || !index.layouts.every(isEntry) || new Set(index.layouts.map((entry) => entry.id)).size !== index.layouts.length) {
       throw new Error('Invalid layout index');
     }
-    return { entries: index.layouts, preview: false };
+    return { entries: index.layouts, preview: false, ...(Array.isArray(index.openSlots) ? { openSlots: index.openSlots } : {}) };
   } catch {
     const loads = await Promise.allSettled(seedSets.map(async ([id, name]) => {
       const [layout, set] = await Promise.all([fetchJson(`./layouts/${id}.json`), fetchJson(`./sets/${name}.json`)]);

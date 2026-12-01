@@ -9,6 +9,8 @@ import { parseStrictJson } from './lib/strict-json.mjs';
 import { decodeUtf8, finish, readBaseJson, readBoundedFile, safeText, summary } from './lib/common.mjs';
 import { bounds, boxesOverlap, canonicalKey, outlineCorners, transform, trianglesOverlap, triangulate, turns } from './lib/geometry.mjs';
 
+import { checkCraft, checkDistance, packingProfile } from './lib/packing-quality.mjs';
+
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export const ID_RE = /^t(?:00[1-9]|0[12][0-9]|03[0-3])$/;
 const SET_RE = /^[a-z][a-z0-9-]{0,23}$/;
@@ -60,7 +62,10 @@ export function loadSpec(specsDir, itemId, cache = new Map()) {
   }
   const spec = item?.spec;
   if (item?.item_id !== itemId || item?.slot_path !== `layouts/${itemId}.json`
-      || !isObject(spec) || Object.keys(spec).length !== 2
+      || !isObject(spec) || Object.keys(spec).length !== 3
+      || !isObject(spec.quality) || Object.keys(spec.quality).length !== 3
+      || !integer(spec.quality.fill, 1, 100) || !integer(spec.quality.diagonals, 0, 276)
+      || !integer(spec.quality.distance, 1, 100)
       || typeof spec.set !== 'string' || !SET_RE.test(spec.set)
       || !integer(spec.target_length, 1, LIMITS.placementCoordinate)) {
     throw new Error(`invalid base item limits for ${itemId}`);
@@ -75,7 +80,7 @@ export function loadSpec(specsDir, itemId, cache = new Map()) {
     }
     cache.set(spec.set, prepareSet(set));
   }
-  return { setName: spec.set, preparedSet: cache.get(spec.set), target: spec.target_length };
+  return { quality: spec.quality, setName: spec.set, preparedSet: cache.get(spec.set), target: spec.target_length };
 }
 
 function fields(value, allowed, label) {
@@ -133,7 +138,11 @@ function placePieces(placements, set, target) {
       throw new Error(`piece ${p.piece} crosses the strip width of ${set.width} (maximum y is ${box.bottom})`);
     }
     length = Math.max(length, box.right);
-    polygons.push({ id: p.piece, vertices, box, triangles: shape.triangles.map((t) => t.map((j) => vertices[j])) });
+    const sums = vertices.map(([x, y]) => x + y);
+    const differences = vertices.map(([x, y]) => x - y);
+    const diagonal = { lowSum: Math.min(...sums), highSum: Math.max(...sums),
+      lowDiff: Math.min(...differences), highDiff: Math.max(...differences) };
+    polygons.push({ id: p.piece, vertices, box, diagonal, triangles: shape.triangles.map((t) => t.map((j) => vertices[j])) });
   }
   if (length > target) throw new Error(`used length ${length} exceeds this item’s target ${target}`);
   return { polygons, length };
@@ -146,6 +155,15 @@ function checkOverlaps(polygons, remaining) {
       if (--remaining < 0) throw new Error('layout is too large to verify within the geometry work budget');
       const b = polygons[j];
       if (!boxesOverlap(a.box, b.box)) continue;
+      // A diagonal projection separates many thin cuts whose boxes intersect.
+      // Charge every triangle pair the original verifier would have visited.
+      const first = a.diagonal, second = b.diagonal;
+      if (first.highSum <= second.lowSum || second.highSum <= first.lowSum ||
+          first.highDiff <= second.lowDiff || second.highDiff <= first.lowDiff) {
+        remaining -= a.triangles.length * b.triangles.length;
+        if (remaining < 0) throw new Error('layout is too large to verify within the geometry work budget');
+        continue;
+      }
       for (const p of a.triangles) {
         for (const q of b.triangles) {
           if (--remaining < 0) throw new Error('layout is too large to verify within the geometry work budget');
@@ -156,7 +174,7 @@ function checkOverlaps(polygons, remaining) {
   }
 }
 
-export function checkLayout(text, { expectedId, target, set, preparedSet, existing = [], maxTrianglePairs = LIMITS.trianglePairs } = {}) {
+export function checkLayout(text, { expectedId, target, set, preparedSet, quality, existing = [], maxTrianglePairs = LIMITS.trianglePairs } = {}) {
   try {
     const data = parseLayout(text, expectedId);
     if (!integer(target, 1, LIMITS.placementCoordinate)) throw new Error('missing or invalid base target length');
@@ -168,9 +186,15 @@ export function checkLayout(text, { expectedId, target, set, preparedSet, existi
     if (existing.length > LIMITS.slots) throw new Error('layout is too large to verify against the base registry');
     const match = existing.find((entry) => entry.key === key);
     if (match) throw new Error(`layout is a copy of layouts/${match.name}; change the relative placement or orientation of pieces`);
+    const stats = { length, width: fixture.width, pieces: polygons.length, area2: fixture.area2 };
+    const profile = quality && packingProfile(polygons);
+    if (quality) {
+      checkCraft({ stats, profile }, quality);
+      for (const peer of existing) checkDistance(profile, peer.profile, Math.max(quality.distance, peer.distance ?? 0), peer.name);
+    }
     return {
       ok: true, errors: [], key, title: data.title,
-      stats: { length, width: fixture.width, pieces: polygons.length, area2: fixture.area2 },
+      stats, profile,
       polygons: polygons.map(({ id, vertices }) => ({ id, vertices })).sort((a, b) => a.id.localeCompare(b.id, 'en')),
     };
   } catch (error) {
@@ -189,7 +213,7 @@ export function layoutText(bytes) {
   return decoded.text;
 }
 
-export function checkFile(file, { itemId, specsDir, existingDir, gated }) {
+export function checkFile(file, { itemId, specsDir, existingDir, gated, published = false }) {
   try {
     const bytes = readLayoutBytes(file);
     if (gated && (gated.bytes !== bytes.length || gated.sha256 !== createHash('sha256').update(bytes).digest('hex'))) {
@@ -197,7 +221,11 @@ export function checkFile(file, { itemId, specsDir, existingDir, gated }) {
     }
     const cache = new Map();
     const spec = loadSpec(specsDir, itemId, cache);
-    const result = checkLayout(layoutText(bytes), { expectedId: itemId, ...spec });
+    const legacy = readBaseJson(join(specsDir, '..', 'legacy.json'));
+    const archived = (id, content) => legacy[id] === createHash('sha256').update(content).digest('hex');
+    const historical = !gated && published && archived(itemId, bytes);
+    const result = checkLayout(layoutText(bytes), { expectedId: itemId, ...spec, quality: undefined });
+    if (result.ok) result.profile = packingProfile(result.polygons);
     if (!result.ok) return result;
     // Only these 33 exact paths can have a merged layout. Ignore the generated index.
     if (!lstatSync(existingDir).isDirectory()) throw new Error('merged layouts path must be a directory');
@@ -210,15 +238,23 @@ export function checkFile(file, { itemId, specsDir, existingDir, gated }) {
       if (!gated && id === itemId && resolve(path) === candidatePath) continue;
       if (!lstatSync(path, { throwIfNoEntry: false })) continue;
       if (id === itemId) throw new Error(`layouts/${name} is already on the base branch`);
-      const previous = checkLayout(layoutText(readLayoutBytes(path)), {
-        expectedId: id, ...loadSpec(specsDir, id, cache),
+      const peerBytes = readLayoutBytes(path);
+      const peerSpec = loadSpec(specsDir, id, cache);
+      const peerArchived = archived(id, peerBytes);
+      const previous = checkLayout(layoutText(peerBytes), {
+        expectedId: id, ...peerSpec, quality: peerArchived ? undefined : peerSpec.quality,
       });
       if (!previous.ok) throw new Error(`base layout ${name} is invalid: ${previous.errors[0]}`);
       const original = mergedKeys.get(previous.key);
       if (original) throw new Error(`base layout ${name} is a copy of layouts/${original}`);
       mergedKeys.set(previous.key, name);
       if (previous.key === result.key) throw new Error(`layout is a copy of layouts/${name}; change the relative placement or orientation of pieces`);
+      if (!historical) {
+        const minimum = Math.max(spec.quality.distance, peerArchived ? 0 : peerSpec.quality.distance);
+        checkDistance(result.profile, previous.profile ?? packingProfile(previous.polygons), minimum, name);
+      }
     }
+    if (!historical) checkCraft(result, spec.quality);
     return result;
   } catch (error) {
     return { ok: false, errors: [error.message], stats: null };
