@@ -1,0 +1,85 @@
+{
+  "id": "t005",
+  "title": "Sparrowtail Inlay",
+  "placements": [
+    {
+      "piece": "cut-09",
+      "turn": 0,
+      "flip": true,
+      "x": 0,
+      "y": 1
+    },
+    {
+      "piece": "cut-06",
+      "turn": 90,
+      "flip": true,
+      "x": 6,
+      "y": 0
+    },
+    {
+      "piece": "cut-07",
+      "turn": 180,
+      "x": 6,
+      "y": 1
+    },
+    {
+      "piece": "cut-03",
+      "turn": 90,
+      "flip": true,
+      "x": 15,
+      "y": 0
+    },
+    {
+      "piece": "cut-04",
+      "turn": 0,
+      "flip": true,
+      "x": 17,
+      "y": 1
+    },
+    {
+      "piece": "cut-10",
+      "turn": 0,
+      "x": 22,
+      "y": 1
+    },
+    {
+      "piece": "cut-12",
+      "turn": 90,
+      "x": 27,
+      "y": 3
+    },
+    {
+      "piece": "cut-01",
+      "turn": 90,
+      "flip": true,
+      "x": 29,
+      "y": 0
+    },
+    {
+      "piece": "cut-02",
+      "turn": 180,
+      "flip": true,
+      "x": 34,
+      "y": 1
+    },
+    {
+      "piece": "cut-08",
+      "turn": 0,
+      "flip": true,
+      "x": 40,
+      "y": 0
+    },
+    {
+      "piece": "cut-05",
+      "turn": 90,
+      "x": 42,
+      "y": 0
+    },
+    {
+      "piece": "cut-11",
+      "turn": 90,
+      "x": 48,
+      "y": 2
+    }
+  ]
+}
