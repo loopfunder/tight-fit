@@ -1,0 +1,43 @@
+{
+  "id": "t016",
+  "title": "Counterstep Inlay",
+  "placements": [
+    {
+      "piece": "cut-05",
+      "turn": 180,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "piece": "cut-03",
+      "turn": 90,
+      "x": 5,
+      "y": 0
+    },
+    {
+      "piece": "cut-04",
+      "turn": 0,
+      "x": 7,
+      "y": 0
+    },
+    {
+      "piece": "cut-06",
+      "turn": 0,
+      "flip": true,
+      "x": 11,
+      "y": 0
+    },
+    {
+      "piece": "cut-01",
+      "turn": 180,
+      "x": 11,
+      "y": 2
+    },
+    {
+      "piece": "cut-02",
+      "turn": 90,
+      "x": 0,
+      "y": 3
+    }
+  ]
+}
