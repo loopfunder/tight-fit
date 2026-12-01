@@ -313,7 +313,7 @@ test('the gate bounds the change list before parsing or touching the repository'
     dir,
   ], { encoding: 'utf8', timeout: 20000 });
   assert.equal(run.status, 1);
-  assert.match(JSON.parse(readFileSync(join(dir, 'verdict.json'))).reason, /change list is too large to verify/);
+  assert.match(JSON.parse(readFileSync(join(dir, 'verdict.json'))).reason, /change list too large to verify/);
 });
 
 test('local base configuration errors produce a normal rejection', (t) => {

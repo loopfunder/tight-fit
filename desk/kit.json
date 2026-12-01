@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "catalog": "layouts",
+  "index": "layouts/index.json",
+  "checker": "layout.mjs",
+  "stage": "layout",
+  "registry": "build-layouts-index.mjs",
+  "seedIds": [
+    "t001",
+    "t002",
+    "t003"
+  ],
+  "specs": true,
+  "pages": [
+    "index.html",
+    "src",
+    "layouts",
+    "sets",
+    "LICENSE",
+    "LICENSE-LAYOUTS",
+    "NOTICE"
+  ]
+}

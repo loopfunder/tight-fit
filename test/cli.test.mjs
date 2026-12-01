@@ -92,7 +92,7 @@ test('simulated merge goes through the actual gate decision, checker CLI and fin
 
     const removal = evaluateGate({
       project, nameStatus: `D\0${slot}\0`, git: { existsOnBase: () => true, entryAt: () => null },
-      pr: { authorId: String(project.desk_bot_id), headRepo: 'loopfunder/tight-fit', baseRepo: 'loopfunder/tight-fit', headRef: 'desk/remove-t004' },
+      pr: { authorId: String(project.desk_bot_id), headRepo: 'loopfunder/tight-fit', baseRepo: 'loopfunder/tight-fit', headRef: 'desk/remove-t004-deadbeef' },
     });
     assert.equal(removal.ok, true, removal.reason);
     rmSync(submission);
@@ -118,7 +118,7 @@ test('local checks read the same dimensions and require a slot path', () => {
 test('the final CLI requires an explicit stage and a verdict naming that stage', t => {
   const dir = mkdtempSync(join(root,'.desk-layout-'));
   t.after(() => rmSync(dir,{recursive:true,force:true}));
-  for (const verdict of [{accepted:true},{accepted:true,stage:'layout'}]) {
+  for (const verdict of [{accepted:true,item_id:'t004'},{accepted:true,stage:'layout',item_id:'t004'}]) {
     write(join(dir,'verdict.json'),verdict);
     assert.equal(node('tools/desk-check/final.mjs',['--out',dir]).status,1);
     assert.equal(node('tools/desk-check/final.mjs',['--out',dir,'--stage','layout']).status,verdict.stage ? 0 : 1);
