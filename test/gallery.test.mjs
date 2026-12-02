@@ -70,17 +70,7 @@ test('the assembled Pages artifact can serve the seed fallback below a project p
 test('activating the skip link focuses the workshop without navigating away from the sheet', async t => {
   const skip = new EventTarget();
   let focused;
-  const nodes = new Map();
-  t.mock.method(globalThis,'fetch',async () => ({ok:false}));
-  Object.defineProperty(globalThis,'document',{configurable:true,value:{
-    querySelector(selector) { assert.equal(selector,'.skip'); return skip; },
-    getElementById(id) {
-      if (!nodes.has(id)) nodes.set(id,{focus:()=>{focused=id;}});
-      return nodes.get(id);
-    },
-  }});
-  t.after(()=>delete globalThis.document);
-  await import('../src/main.js');
+  gallery.bindWorkshopSkip(skip,{focus:()=>{focused='workshop';}});
   const activate = new Event('click',{cancelable:true});
   activate.button=0;
   assert.equal(skip.dispatchEvent(activate),false);

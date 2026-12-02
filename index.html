@@ -38,6 +38,22 @@
       </section>
       <div class="status loading" id="status" role="status">Opening the layout drawer…</div>
       <noscript>Enable JavaScript to inspect the drawings, or <a href="./layouts/t001.json">read the first layout file</a>.</noscript>
+      <section id="cutting-room" class="collection" aria-labelledby="room-title" hidden>
+        <div class="collection-header"><h2 id="room-title">The cutting-room rack</h2>
+          <a id="replay-link" href="./?replay=1">Replay the workshop</a></div>
+        <p id="room-help">Choose a finished sheet to inspect its cuts, or an open sheet to see the packing brief.</p>
+        <div class="room-tools"><button type="button" id="people-toggle" aria-pressed="false">Show visitors</button><span id="people-count"></span></div>
+        <div id="replay-panel" hidden>
+          <p id="replay-progress"></p><p id="replay-source"></p>
+          <label for="replay-scrub">Workshop history</label><input id="replay-scrub" type="range" min="0" max="0" value="0" disabled>
+          <div class="room-tools"><button type="button" id="replay-play" disabled>Play</button><label>Speed <select id="replay-speed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select></label>
+          <button id="back-live" type="button">Back to live</button></div>
+        </div>
+        <div id="sheet-rack" aria-label="Cutting sheets"></div>
+        <section id="happening"><h3>Happening now</h3><ul id="room-activity" aria-live="polite"></ul></section>
+        <p class="room-links"><a href="./shots/workshop-history.webm">Watch the workshop history film</a></p>
+      </section>
+      <dialog id="sheet-dialog" aria-labelledby="sheet-dialog-title"><form method="dialog"><button>Close sheet</button></form><div id="sheet-dialog-body"></div></dialog>
       <section id="viewer" class="viewer" aria-labelledby="layout-title" hidden>
         <div class="section-bar"><p class="kicker"><i aria-hidden="true"></i> On the cutting table</p><span class="serial" id="sheet-number"></span></div>
         <div class="workbench">

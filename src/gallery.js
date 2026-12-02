@@ -48,27 +48,37 @@ function isEntry(value) {
         && point.every(Number.isSafeInteger)));
 }
 
-async function fetchJson(path) {
-  const response = await fetch(path);
+async function fetchJson(path, signal) {
+  const response = await fetch(path,{signal,cache:'no-cache'});
   if (!response.ok) throw new Error(`Could not load ${path}`);
   return response.json();
 }
 
-export async function loadGallery() {
+export async function loadGallery(signal, {fallback = true} = {}) {
   try {
-    const index = await fetchJson('./layouts/index.json');
+    const index = await fetchJson('./layouts/index.json',signal);
     if (index.version !== 1 || !Array.isArray(index.layouts)
         || !index.layouts.every(isEntry) || new Set(index.layouts.map((entry) => entry.id)).size !== index.layouts.length) {
       throw new Error('Invalid layout index');
     }
     return { entries: index.layouts, preview: false, ...(Array.isArray(index.openSlots) ? { openSlots: index.openSlots } : {}) };
-  } catch {
+  } catch (error) {
+    if (!fallback || signal?.aborted) throw error;
     const loads = await Promise.allSettled(seedSets.map(async ([id, name]) => {
-      const [layout, set] = await Promise.all([fetchJson(`./layouts/${id}.json`), fetchJson(`./sets/${name}.json`)]);
+      const [layout, set] = await Promise.all([fetchJson(`./layouts/${id}.json`,signal), fetchJson(`./sets/${name}.json`,signal)]);
       const seed = fromSeed(layout, set, name);
       if (seed.id !== id || !isEntry(seed)) throw new Error(`Invalid seed ${id}`);
       return seed;
     }));
     return { entries: loads.filter((result) => result.status === 'fulfilled').map((result) => result.value), preview: true };
   }
+}
+
+export function bindWorkshopSkip(link,workshop) {
+// The fragment selects a sheet. Keyboard navigation should preserve that route.
+link.addEventListener('click', (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  workshop.focus();
+});
 }

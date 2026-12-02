@@ -61,3 +61,9 @@ also covered by tests that require no history.
 Code is [Apache 2.0](LICENSE). Layouts and piece sets are
 [CC BY 4.0](LICENSE-LAYOUTS). See [NOTICE](NOTICE) for attribution and
 [SECURITY.md](SECURITY.md) for reporting a check or workflow problem.
+
+### Workshop history
+
+Open the [cutting-room replay](https://loopfunder.github.io/tight-fit/?replay=1) to watch the workshop fill, pause it, or scrub to a particular sheet. The clickable rack uses published layouts for the cut geometry. It identifies an earlier withdrawn packing by its recorded title when its original cut geometry is unavailable. The original workshop film remains in `shots/replay.webm`.
+
+To regenerate the shareable workshop history, run `npm run registry` and then `node tools/make-replay.mjs` with Playwright, headless Chromium and FFmpeg already available. Use `--playwright /path/to/playwright-core/index.mjs` and `--chromium /path/to/chromium` for an existing installation. To reproduce a capture from a saved public Tight Fit timeline response, pass `--history /path/to/timeline.json`. The tool writes `shots/workshop-history.webm` and `shots/workshop-history.jpg`.
