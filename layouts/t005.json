@@ -1,0 +1,83 @@
+{
+ "id": "t005",
+ "title": "Six Seam Offcut Strip",
+ "placements": [
+  {
+   "piece": "cut-01",
+   "turn": 180,
+   "x": 6,
+   "y": 2
+  },
+  {
+   "piece": "cut-02",
+   "turn": 90,
+   "flip": true,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "piece": "cut-03",
+   "turn": 270,
+   "flip": true,
+   "x": 24,
+   "y": 0
+  },
+  {
+   "piece": "cut-04",
+   "turn": 0,
+   "flip": true,
+   "x": 31,
+   "y": 0
+  },
+  {
+   "piece": "cut-05",
+   "turn": 270,
+   "x": 36,
+   "y": 0
+  },
+  {
+   "piece": "cut-06",
+   "turn": 90,
+   "x": 11,
+   "y": 2
+  },
+  {
+   "piece": "cut-07",
+   "turn": 0,
+   "flip": true,
+   "x": 11,
+   "y": 0
+  },
+  {
+   "piece": "cut-08",
+   "turn": 180,
+   "flip": true,
+   "x": 39,
+   "y": 0
+  },
+  {
+   "piece": "cut-09",
+   "turn": 90,
+   "x": 28,
+   "y": 0
+  },
+  {
+   "piece": "cut-10",
+   "turn": 0,
+   "x": 20,
+   "y": 0
+  },
+  {
+   "piece": "cut-11",
+   "turn": 180,
+   "x": 0,
+   "y": 3
+  },
+  {
+   "piece": "cut-12",
+   "turn": 0,
+   "x": 6,
+   "y": 0
+  }
+ ]
+}
