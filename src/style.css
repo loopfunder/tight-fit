@@ -41,7 +41,7 @@ h1 span { color: var(--accent); }
 .frontispiece img { width: 100%; height: auto; display: block; border: 1px solid var(--ink); }
 .hero-sheets { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--ink); background: var(--panel); }
 .hero-sheet { display: block; line-height: 0; }
-.hero-sheet svg { width: 100%; height: auto; display: block; }
+.hero-sheet svg { width: 100%; height: auto; display: block; overflow: visible; }
 .hero-sheet:focus-visible, .hero-sheet:hover { outline: 2px solid var(--ink); outline-offset: 2px; }
 .count-line { margin-top: 1rem; }
 .frontispiece figcaption > span:first-child { white-space: nowrap; }
