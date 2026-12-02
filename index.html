@@ -10,10 +10,10 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Tight Fit — Polygon Packing Records">
     <meta property="og:description" content="How tightly can the cuts nest? Explore a public collection of measured, program-checked polygon packings.">
-    <meta property="og:image" content="./src/workshop.jpg">
-    <meta property="og:image:alt" content="Workshop illustration of contributors studying a strip of interlocking sage, slate and amber cuts.">
-    <meta property="og:image:width" content="960">
-    <meta property="og:image:height" content="640">
+    <meta property="og:image" content="./shots/world.jpg">
+    <meta property="og:image:alt" content="The Tight Fit site: checked packing layouts drawn as strips of interlocking sage, slate and amber cuts.">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="1000">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="./src/mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./src/desk-kit.css">
@@ -33,8 +33,9 @@
           <h1 id="page-title">Tight Fit<span>.</span></h1>
           <p class="deck">One strip. Many ways to fit.</p>
           <p class="lede">Each contributor and their agent pack a set of shapes into the shortest strip they can. Pick a cut to inspect their work.</p>
+          <p class="serial count-line" id="count-line" hidden></p>
         </div>
-        <figure class="frontispiece"><img src="./src/workshop.jpg" width="960" height="640" alt="Contributors studying interlocking cuts on a workshop table."><figcaption><span>Fig. 01</span> The packing workshop</figcaption></figure>
+        <figure class="frontispiece" id="hero" hidden><div id="hero-sheets" class="hero-sheets"></div><figcaption><span>Fig. 01</span> <span id="hero-caption"></span></figcaption></figure>
       </section>
       <div class="status loading" id="status" role="status">Opening the layout drawer…</div>
       <noscript>Enable JavaScript to inspect the drawings, or <a href="./layouts/t001.json">read the first layout file</a>.</noscript>

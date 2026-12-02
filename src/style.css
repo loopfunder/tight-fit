@@ -39,6 +39,12 @@ h1 span { color: var(--accent); }
 .lede { max-width: 47ch; color: var(--muted); line-height: 1.5; margin-top: 8px; }
 .frontispiece { justify-self: end; width: min(100%, 380px); }
 .frontispiece img { width: 100%; height: auto; display: block; border: 1px solid var(--ink); }
+.hero-sheets { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--ink); background: var(--panel); }
+.hero-sheet { display: block; line-height: 0; }
+.hero-sheet svg { width: 100%; height: auto; display: block; }
+.hero-sheet:focus-visible, .hero-sheet:hover { outline: 2px solid var(--ink); outline-offset: 2px; }
+.count-line { margin-top: 1rem; }
+.frontispiece figcaption > span:first-child { white-space: nowrap; }
 figcaption { display: flex; gap: 12px; padding-top: 5px; font-size: .65rem; color: var(--muted); }
 figcaption span { text-transform: uppercase; }
 .status { padding: 24px; background: var(--board); border-block: 1px solid var(--line); font-family: var(--mono); }
@@ -99,7 +105,7 @@ polygon, .strip { stroke: #292d27; stroke-width: 1.5px; vector-effect: non-scali
   .masthead { gap: 8px; }.brand { display: grid; grid-template-columns: auto 1fr; gap: 0 6px; font-size: .78rem; }.brand img { grid-row: span 2; }.brand span { font-size: .68rem; }
   .join { font-size: .73rem; max-width: 17ch; text-align: right; }
   .intro { grid-template-columns: 1fr; position: relative; padding-block: 22px; }.intro-copy { z-index: 1; }.intro-copy .kicker { font-size: .64rem; }
-  .frontispiece { position: absolute; right: 0; top: 52px; width: 27%; }.frontispiece img { height: auto; }.frontispiece figcaption { display: none; }
+  .frontispiece { justify-self: stretch; width: 100%; }.hero-sheets { gap: 7px; padding: 10px; }
   h1 { font-size: clamp(3rem, 17vw, 5.4rem); width: 68%; }.deck { margin-top: 10px; }.lede { font-size: .9rem; }
   .drawing-window { padding: 16px 16px 12px; }.drawing-tools { padding: 8px 12px 0; }.section-bar { padding-inline: 12px; flex-wrap: wrap; }.inspect { padding: 8px 12px; }
   .record { padding: 16px; }.collection { margin-top: 28px; }.collection-header { align-items: baseline; flex-wrap: wrap; }.footer nav { justify-content: flex-start; }

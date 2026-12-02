@@ -1,5 +1,6 @@
-import { bindWorkshopSkip, fillPercent, layoutDescription, loadGallery, selectedLayout } from './gallery.js';
-import { CuttingRoom, claimLink, handle, label, relative, watchRoom } from './cutting-room.js';
+import { bindWorkshopSkip, fillPercent, layoutDescription, linkedLayout, loadGallery, seedIds, selectedLayout } from './gallery.js';
+import { CuttingRoom, claimLink, handle, label, readDesk, relative, watchRoom } from './cutting-room.js';
+import { boardSummary, builtPieces, countLine, foundingIds, heroPicks, openLine } from './count-line.js';
 import { replayControls } from './sheet-replay.js';
 import { presence } from './sheet-presence.js';
 import { signedArea2 } from './geometry.js';
@@ -176,6 +177,7 @@ const buttons = new Map();
 const rackKeys = new WeakMap();
 let frame = null, openSheet, dialogKey, collectionKey, slotsKey;
 let currentEntries = [];
+let board = null;
 
 function showDetails() {
   if (!currentEntries.length) return;
@@ -186,10 +188,46 @@ function showDetails() {
     else link.removeAttribute('aria-current');
   }
 }
+function revealSheet() {
+  byId('viewer').scrollIntoView({block:'start'});
+  heading.focus({preventScroll:true});
+}
 function inspectLayout(id) {
   if (location.hash !== '#'+id) history.pushState(null,'','#'+id);
   showDetails();
-  heading.focus();
+  revealSheet();
+}
+function drawCount(pieces) {
+  const line = pieces.length ? countLine(pieces,board,seedIds) : '';
+  for (const id of ['count-line','workshop-count']) {
+    const el = byId(id);
+    if (el.textContent !== line) el.textContent = line;
+    el.hidden = !line;
+  }
+}
+let heroKey;
+function drawHero(pieces) {
+  const ordered = [...pieces].reverse().sort((a,b) => Number(b.tier === 'showcase')-Number(a.tier === 'showcase'));
+  const picks = heroPicks(ordered,foundingIds(pieces,board,seedIds));
+  const key = JSON.stringify(picks.map(p => p.id));
+  if (key === heroKey) return;
+  heroKey = key;
+  const shelf = byId('hero-sheets');
+  shelf.replaceChildren(...picks.map(entry => {
+    const link = html('a','hero-sheet');
+    link.href = '#'+entry.id;
+    link.setAttribute('aria-label',`${entry.title}, sheet ${entry.id.toUpperCase()}`);
+    link.append(drawing(entry,false));
+    link.addEventListener('click',event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      inspectLayout(entry.id);
+    });
+    return link;
+  }));
+  const lead = picks[0];
+  byId('hero-caption').textContent = lead ? `${lead.title}${handle(lead.author) ? ' by '+handle(lead.author) : ''}, and other checked sheets` : '';
+  byId('hero').hidden = !picks.length;
 }
 function drawArchive(pieces) {
   const preview = room.catalogue.preview;
@@ -209,8 +247,6 @@ function drawArchive(pieces) {
       const focused = gallery.contains(document.activeElement) ? document.activeElement.dataset.layoutId : '';
       gallery.replaceChildren(...currentEntries.map(entry => card(entry,showDetails)));
       if (focused) gallery.querySelector('[data-layout-id="'+focused+'"]')?.focus({preventScroll:true});
-      byId('workshop-count').textContent = pieces.length+' checked '+(pieces.length === 1 ? 'layout' : 'layouts');
-      byId('workshop-count').hidden = false;
       showDetails();
     }
   } else if (!frame) {
@@ -224,6 +260,9 @@ function drawCommissions(slots) {
   if (frame) return;
   const tier = byId('tier-filter').value;
   const visible = slots.filter(s => tier === 'all' || s.detail.tier === tier);
+  const available = visible.filter(s => !room.status(s.id)).length;
+  const slotLine = tier === 'all' ? openLine(board) : available+' open '+tier+' '+(available === 1 ? 'sheet' : 'sheets')+' listed';
+  if (byId('slot-count').textContent !== slotLine) byId('slot-count').textContent = slotLine;
   const signature = JSON.stringify(visible.map(s => [s,room.status(s.id)]));
   if (signature === slotsKey) return;
   slotsKey = signature;
@@ -234,8 +273,6 @@ function drawCommissions(slots) {
   list.replaceChildren(...visible.map(s => slotCard(s,room.status(s.id))));
   for (const details of list.querySelectorAll('details')) details.open = expanded.has(details.closest('[data-sheet]').dataset.sheet);
   if (focusedId) list.querySelector('[data-sheet="'+focusedId+'"] '+(previous.tagName==='SUMMARY'?'summary':'a'))?.focus({preventScroll:true});
-  const available = visible.filter(s => !room.status(s.id)).length;
-  byId('slot-count').textContent = available+' open '+(available === 1 ? 'sheet' : 'sheets');
 }
 function updateDialog() {
   if (!openSheet || !dialog.open) return;
@@ -254,7 +291,7 @@ function updateDialog() {
 }
 function selectSheet(id) {
   if (frame) return;
-  if (room.pieces().some(e => e.id === id)) {inspectLayout(id);return;}
+  if (builtPieces(room.pieces(),board).some(e => e.id === id)) {inspectLayout(id);return;}
   if (!room.catalogue.openSlots?.some(s => s.id === id)) return;
   openSheet = id;
   dialogKey = null;
@@ -315,8 +352,8 @@ function activityStrip(pieces) {
 function draw(nextFrame=frame) {
   frame=nextFrame;
   byId('cutting-room').hidden=false;
-  const livePieces=room.pieces(),slots=room.catalogue.openSlots || [];
-  drawArchive(livePieces);drawCommissions(slots);updateRack(frame?.pieces ?? livePieces,slots);
+  const livePieces=builtPieces(room.pieces(),board),slots=room.catalogue.openSlots || [];
+  drawCount(livePieces);drawHero(livePieces);drawArchive(livePieces);drawCommissions(slots);updateRack(frame?.pieces ?? livePieces,slots);
   activityStrip(livePieces);updateDialog();visitors.draw();
 }
 const watch = watchRoom(room, signal => loadGallery(signal,{fallback:false}), () => draw());
@@ -330,7 +367,8 @@ const replay = replayControls(byId,room,draw,active => {replayMode=active;syncWa
 window.addEventListener('hashchange', () => {
   if (frame) return;
   const id=location.hash.slice(1);
-  if(room.catalogue.openSlots?.some(s=>s.id===id))selectSheet(id);else showDetails();
+  if(room.catalogue.openSlots?.some(s=>s.id===id))selectSheet(id);
+  else {showDetails();if (linkedLayout(currentEntries,location.hash)) revealSheet();}
 });
 byId('tier-filter').addEventListener('change',() => draw());
 zoom.addEventListener('click',() => setMagnified(zoom.getAttribute('aria-pressed') !== 'true'));
@@ -345,4 +383,12 @@ document.addEventListener('visibilitychange',syncWatch);
 window.addEventListener('pagehide',()=>{watch(false);visitors.sync(false);});
 window.addEventListener('pageshow',syncWatch);
 draw();void replay.sync();syncWatch();
+// A deep link opens that sheet: a published layout on the cutting table, an open sheet as its brief.
 if (!replayMode && room.catalogue.openSlots?.some(s=>s.id===location.hash.slice(1)))selectSheet(location.hash.slice(1));
+else if (!replayMode && linkedLayout(currentEntries,location.hash)) revealSheet();
+readDesk('board',null,AbortSignal.timeout(8000)).then(data => {
+  const slug = typeof data?.project === 'string' ? data.project : data?.project?.slug;
+  if (slug !== 'tight-fit') return;
+  board = boardSummary(data);
+  draw();
+}).catch(() => {});

@@ -1,16 +1,27 @@
 import { bounds, signedArea2, transform } from './geometry.js';
 
 const seedSets = [['t001', 'bench'], ['t002', 'joinery'], ['t003', 'mill']];
+export const seedIds = seedSets.map(([id]) => id);
 const idPattern = /^t(?:00[1-9]|0[12][0-9]|03[0-3])$/;
 
 export function selectedLayout(entries, hash) {
   let id;
   try {
-    id = decodeURIComponent(hash.slice(1));
+    id = decodeURIComponent(hash.slice(1)).toLowerCase();
   } catch {
     return entries[0];
   }
   return entries.find((entry) => entry.id === id) ?? entries[0];
+}
+
+// A fragment naming a published layout is a deep link to its sheet.
+export function linkedLayout(entries, hash) {
+  try {
+    const id = decodeURIComponent(hash.slice(1)).toLowerCase();
+    return entries.find((entry) => entry.id === id) ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export function fromSeed(layout, set, setName) {

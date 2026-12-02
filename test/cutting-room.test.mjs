@@ -25,12 +25,15 @@ test('release restores a named claim and the index can update offline',()=>{
  assert.equal(room.status('t008'),undefined);assert.equal(claimLink('t008'),'https://loopfunder.com/help-build/tight-fit?claim=t008');assert.equal(claimLink('bad'),null);
  room.publish({entries:[piece],openSlots:[]});assert.deepEqual(room.pieces(),[piece]);
 });
-test('replay reconstructs withdrawal, reinstallation, seeds and exact final shapes',()=>{
+test('replay leaves removals out: a refill arrives like any other layout',()=>{
  const seed={...piece,id:'t001'},removed={item_id:'t004',title:'Earlier packing',handle:'~first',accepted_at:when,removed_at:'2026-12-02T12:00:00Z'};
+ const gone={item_id:'t009',title:'Gone for good',handle:'~other',accepted_at:when,removed_at:'2026-12-02T12:00:00Z'};
  const latest={item_id:'t004',title:'Desk ticket title',handle:'~maker',accepted_at:'2026-12-03T12:00:00Z',removed_at:null};
- const plan=planReplay([seed,piece],{items:[latest,removed]});
+ const plan=planReplay([seed,piece],{items:[latest,removed,gone]});
+ assert.equal(plan.length,2);
  assert.deepEqual(plan.frame(0).pieces,[]);assert.deepEqual(plan.frame(1).pieces,[seed]);
- assert.equal(plan.frame(2).historical[0].title,'Earlier packing');assert.deepEqual(plan.frame(3).historical,[]);
+ for(let i=0;i<=plan.length;i++){assert.deepEqual(plan.frame(i).historical,[]);assert.notEqual(plan.frame(i).last?.remove,true);}
+ assert.equal(plan.frame(2).last.row.title,'An actual packing');
  assert.deepEqual(plan.frame(plan.length).pieces,[seed,piece]);assert.equal(plan.frame(plan.length).pieces[1].polygons,piece.polygons);
 });
 
