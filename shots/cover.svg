@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+<title>Forty-Two Unit Ribbon</title>
+<defs><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14V0h14" fill="none" stroke="#dadcca"/></pattern></defs>
+<rect width="320" height="240" fill="#f6f3e9"/><rect y="48" width="320" height="144" fill="url(#grid)"/>
+
+<svg x="9" y="67" width="302" height="106" viewBox="0 0 42 8" overflow="visible"><rect width="42" height="8" fill="#fffdf6" stroke="#67775e" stroke-width=".12"/><polygon points="28,8 23,8 23,2 26,5 28,5" fill="#aabd99" fill-opacity="1" stroke="#344435" stroke-width="0.223" stroke-linejoin="round"><title>cut-01</title></polygon>
+<polygon points="23,0 17,0 17,5 19,5 19,3 20,3 23,6" fill="#95aeb0" fill-opacity="1" stroke="#344435" stroke-width="0.223" stroke-linejoin="round"><title>cut-02</title></polygon>
+<polygon points="42,0 42,7 38,7 38,6 40,4 40,1 38,1 38,0" fill="#d6bc8d" fill-opacity="1" stroke="#344435" stroke-width="0.223" stroke-linejoin="round"><title>cut-03</title></polygon>
+<polygon points="34,8 28,8 28,5 29,5 29,3 30,3 33,6 34,6" fill="#dda876" fill-opacity="1" stroke="#344435" stroke-width="0.223" stroke-linejoin="round"><title>cut-04</title></polygon>
+<polygon points="9,0 9,8 13,8 15,6 15,3 12,3 12,2 14,0" fill="#bbb29b" fill-opacity="1" stroke="#344435" stroke-width="0.223" stroke-linejoin="round"><title>cut-05</title></polygon>
+<polygon points="9,8 0,8 0,2 2,2 2,5 4,7 6,7 9,4" fill="#91a18b" fill-opacity="1" stroke="#344435" stroke-width="0.223" stroke-linejoin="round"><title>cut-06</title></polygon>
+<polygon points="9,4 6,7 4,7 2,5 2,2 0,2 0,0 9,0" fill="#bca4a6" fill-opacity="1" stroke="#344435" stroke-width="0.223" stroke-linejoin="round"><title>cut-07</title></polygon>
+<polygon points="14,0 12,2 12,3 15,3 15,6 13,8 17,8 17,0" fill="#aabd99" fill-opacity="1" stroke="#344435" stroke-width="0.223" stroke-linejoin="round"><title>cut-08</title></polygon>
+<polygon points="34,6 33,6 30,3 29,3 29,5 28,5 28,0 34,0" fill="#95aeb0" fill-opacity="1" stroke="#344435" stroke-width="0.223" stroke-linejoin="round"><title>cut-09</title></polygon>
+<polygon points="38,0 38,1 40,1 40,4 38,6 38,7 34,7 34,0" fill="#d6bc8d" fill-opacity="1" stroke="#344435" stroke-width="0.223" stroke-linejoin="round"><title>cut-10</title></polygon>
+<polygon points="23,6 20,3 19,3 19,5 17,5 17,8 23,8" fill="#dda876" fill-opacity="1" stroke="#344435" stroke-width="0.223" stroke-linejoin="round"><title>cut-11</title></polygon>
+<polygon points="23,0 23,2 26,5 28,5 28,0" fill="#bbb29b" fill-opacity="1" stroke="#344435" stroke-width="0.223" stroke-linejoin="round"><title>cut-12</title></polygon></svg>
+</svg>
